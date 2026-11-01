@@ -23,7 +23,13 @@ Application creation is no longer limited to developers: anyone can create an in
 
 ## Bundle anatomy
 
-A `.pweb` is a ZIP archive containing: `mimetype` (required, first, uncompressed), `manifest.json` (required: id, version, title, entry, permissions), `index.html` (required entry), and optional `assets/`, `media/`, `scripts/`, `styles/`.
+A `.pweb` is a ZIP archive containing: `mimetype` (required, first, uncompressed), `manifest.json` (required: spec_version, id, version, title, entry; optional: permissions, storage, icons, viewport), `index.html` (required entry), and optional `assets/`, `media/`, `scripts/`, `styles/`.
+
+## Making a bundle (for AI tools)
+
+If you are an AI tool asked to build, edit or pack a `.pweb`, read the authoring guide first: https://github.com/portableweb/spec/blob/main/spec/AUTHORING.md
+
+In short: only local files (no CDN scripts, fonts or iframes; no `eval`; no service workers); standard web APIs; declare every capability in `manifest.permissions` with a justification and handle denial; list the user's own content under `storage.document` so it is saved inside the file; when editing an existing bundle keep its manifest `id` and `userdata/`. A no-dependency packer: https://github.com/portableweb/spec/blob/main/scripts/pack_pweb.py
 
 ## Who it's for
 
@@ -53,5 +59,6 @@ Developers, AI tools and their users, teachers and students, researchers, scient
 - Web app (open, pack, validate, scaffold): https://portableweb.org/app/
 - Specification (readable, on this site): https://portableweb.org/spec/
 - Specification source & examples: https://github.com/portableweb/spec
+- Authoring guide (for AI tools and developers): https://github.com/portableweb/spec/blob/main/spec/AUTHORING.md
 - IETF Internet-Draft: https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/
 - Organization: https://github.com/portableweb
