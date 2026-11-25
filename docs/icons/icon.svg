@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="PortableWeb"><rect width="120" height="120" rx="27.6" fill="#FFFFFF"/><rect x="1.2" y="1.2" width="117.6" height="117.6" rx="26.4" fill="none" stroke="#D6D6DB" stroke-width="2.4"/><path d="M44.4 30.6H75.6A6 6 0 0 1 81.6 36.6V36.6A6 6 0 0 1 75.6 42.6H44.4A6 6 0 0 1 38.4 36.6V36.6A6 6 0 0 1 44.4 30.6Z" fill="#747479"/><path d="M40.8 42.6H79.2A7.2 7.2 0 0 1 86.4 49.8V49.8A7.2 7.2 0 0 1 79.2 57H40.8A7.2 7.2 0 0 1 33.6 49.8V49.8A7.2 7.2 0 0 1 40.8 42.6Z" fill="#47474C"/><path d="M38.4 55.8H81.6A9.6 9.6 0 0 1 91.2 65.4V78.6A9.6 9.6 0 0 1 81.6 88.2H38.4A9.6 9.6 0 0 1 28.8 78.6V65.4A9.6 9.6 0 0 1 38.4 55.8Z" fill="#1F1F23"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="PortableWeb"><rect width="120" height="120" rx="27.6" fill="#FFFFFF"/><rect x="1.2" y="1.2" width="117.6" height="117.6" rx="26.4" fill="none" stroke="#D6D6DB" stroke-width="2.4"/><g transform="translate(20.4 30.3) scale(0.66)">
+    <clipPath id="pw-fold-small"><path d="M-6 -6 H126 V60.12 L90.12 96 H-6 Z"/></clipPath>
+    <g fill="none" stroke="#1F1F23" stroke-linejoin="round" clip-path="url(#pw-fold-small)">
+      <path d="M94 64 H120 V8 Q120 0 112 0 H8 Q0 0 0 8 V82 Q0 90 8 90 H94 Z" stroke-width="10"/>
+      <path d="M0 21 H120" stroke-width="8"/>
+      <path d="M94 90 L120 64" stroke-width="8" stroke-linecap="square"/>
+    </g>
+  </g></svg>
