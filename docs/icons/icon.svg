@@ -1,1 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="PortableWeb"><g transform="translate(128 128) scale(1.27) translate(-128 -128)"><g id="window-mark"><g transform="scale(16)"><g transform="translate(8 8) scale(0.8) translate(-8 -8)"><defs><linearGradient id="pwf-page" x1="8" y1="5" x2="8" y2="15" gradientUnits="userSpaceOnUse"><stop stop-color="#3199EB"/><stop offset="1" stop-color="#1E73BD"/></linearGradient><linearGradient id="pwf-fold" x1="10" y1="10" x2="13" y2="13" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD21A"/><stop offset="1" stop-color="#D19A00"/></linearGradient></defs><path id="title-bar" d="M3 1A2 2 0 0 0 1 3V5H15V3A2 2 0 0 0 13 1H3Z" fill="#104C88"/><path id="page-body" d="M1 5V13A2 2 0 0 0 3 15H10V12A2 2 0 0 1 12 10H15V5H1Z" fill="url(#pwf-page)"/><path id="folded-corner" d="M10 15V12A2 2 0 0 1 12 10H15L10 15Z" fill="url(#pwf-fold)"/><g id="window-controls" fill="#FFFFFF"><circle cx="3" cy="3" r="0.8"/><circle cx="6" cy="3" r="0.8"/><circle cx="9" cy="3" r="0.8"/></g></g></g></g></g></svg>
+<svg viewBox="12 11 232 232" role="img" aria-label="PortableWeb" xmlns="http://www.w3.org/2000/svg">
+  
+  
+  <defs>
+    <linearGradient id="tile-rim" gradientUnits="userSpaceOnUse" x1="80" y1="11" x2="161" y2="244">
+      <stop offset="0" stop-color="#F2F4F7"/>
+      <stop offset=".32" stop-color="#F2F4F7"/>
+      <stop offset=".69" stop-color="#F2F4F7"/>
+      <stop offset="1" stop-color="#F2F4F7"/>
+    </linearGradient>
+    <linearGradient id="tile-face" gradientUnits="userSpaceOnUse" x1="100" y1="13" x2="139" y2="241">
+      <stop offset="0" stop-color="#F2F4F7"/>
+      <stop offset=".31" stop-color="#F2F4F7"/>
+      <stop offset=".58" stop-color="#F2F4F7"/>
+      <stop offset=".82" stop-color="#F2F4F7"/>
+      <stop offset="1" stop-color="#F2F4F7"/>
+    </linearGradient>
+    <radialGradient id="tile-soft-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(162 0 0 124 82 27)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".54" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tile-rim-light" gradientUnits="userSpaceOnUse" x1="88" y1="12" x2="155" y2="242">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".76" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="tile-shadow-softness" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.05"/>
+    </filter>
+    <!-- Independent gradient rows follow the curved control lines of the mesh. -->
+  </defs>
+  <g id="background-tile">
+    
+    <path id="tile-edge" d="M85 11.5H171C196.375 11.5 210.875 11.5 227.1875 27.8125C243.5 44.125 243.5 58.625 243.5 84V170C243.5 195.375 243.5 209.875 227.1875 226.1875C210.875 242.5 196.375 242.5 171 242.5H85C59.625 242.5 45.125 242.5 28.8125 226.1875C12.5 209.875 12.5 195.375 12.5 170V84C12.5 58.625 12.5 44.125 28.8125 27.8125C45.125 11.5 59.625 11.5 85 11.5Z" fill="url(#tile-rim)"/>
+    <path id="tile-surface" d="M85.03 12.12H170.97C196.0825 12.12 210.4325 12.12 226.5763 28.2638C242.72 44.4075 242.72 58.7575 242.72 83.87V169.36C242.72 194.4725 242.72 208.8225 226.5762 224.9663C210.4325 241.11 196.0825 241.11 170.97 241.11H85.03C59.9175 241.11 45.5675 241.11 29.4237 224.9663C13.28 208.8225 13.28 194.4725 13.28 169.36V83.87C13.28 58.7575 13.28 44.4075 29.4237 28.2638C45.5675 12.12 59.9175 12.12 85.03 12.12Z" fill="url(#tile-face)"/>
+    <path id="tile-top-light" d="M85.03 12.12H170.97C196.0825 12.12 210.4325 12.12 226.5763 28.2638C242.72 44.4075 242.72 58.7575 242.72 83.87V169.36C242.72 194.4725 242.72 208.8225 226.5762 224.9663C210.4325 241.11 196.0825 241.11 170.97 241.11H85.03C59.9175 241.11 45.5675 241.11 29.4237 224.9663C13.28 208.8225 13.28 194.4725 13.28 169.36V83.87C13.28 58.7575 13.28 44.4075 29.4237 28.2638C45.5675 12.12 59.9175 12.12 85.03 12.12Z" fill="url(#tile-soft-light)"/>
+    <path id="tile-fine-rim" d="M85.01 12.59H170.99C195.9275 12.59 210.1775 12.59 226.2087 28.6212C242.24 44.6525 242.24 58.9025 242.24 83.84V169.39C242.24 194.3275 242.24 208.5775 226.2087 224.6088C210.1775 240.64 195.9275 240.64 170.99 240.64H85.01C60.0725 240.64 45.8225 240.64 29.7913 224.6088C13.76 208.5775 13.76 194.3275 13.76 169.39V83.84C13.76 58.9025 13.76 44.6525 29.7912 28.6213C45.8225 12.59 60.0725 12.59 85.01 12.59Z" fill="none" stroke="url(#tile-rim-light)" stroke-width=".8"/>
+  </g>
+  <g id="flat-jewel-artwork" transform="translate(12.5 11.5) scale(14.4375)"><g transform="translate(8 8) scale(0.9) translate(-8 -8)"><defs><linearGradient id="pwf-page" x1="8" y1="5" x2="8" y2="15" gradientUnits="userSpaceOnUse"><stop stop-color="#3199EB"/><stop offset="1" stop-color="#1E73BD"/></linearGradient><linearGradient id="pwf-fold" x1="10" y1="10" x2="13" y2="13" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD21A"/><stop offset="1" stop-color="#D19A00"/></linearGradient></defs><path id="title-bar" d="M3 1A2 2 0 0 0 1 3V5H15V3A2 2 0 0 0 13 1H3Z" fill="#104C88"/><path id="page-body" d="M1 5V13A2 2 0 0 0 3 15H10V12A2 2 0 0 1 12 10H15V5H1Z" fill="url(#pwf-page)"/><path id="folded-corner" d="M10 15V12A2 2 0 0 1 12 10H15L10 15Z" fill="url(#pwf-fold)"/><g id="window-controls" fill="#FFFFFF"><circle cx="3" cy="3" r="0.8"/><circle cx="6" cy="3" r="0.8"/><circle cx="9" cy="3" r="0.8"/></g></g></g>
+</svg>
