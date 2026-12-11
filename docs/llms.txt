@@ -23,13 +23,13 @@ Application creation is no longer limited to developers: anyone can create an in
 
 ## Bundle anatomy
 
-A `.pweb` is a ZIP archive containing: `mimetype` (required, first, uncompressed), `manifest.json` (required: spec_version, id, version, title, entry; optional: created — when this version was made — permissions, storage, icons, viewport), `index.html` (required entry), and optional `assets/`, `media/`, `scripts/`, `styles/`.
+A `.pweb` is a *portable web application document*: one file that is both an application and a document. It is a ZIP archive containing: `mimetype` (required, first, uncompressed), `manifest.json` (required: spec_version, id, version, title, entry; optional: created — when this version was made — permissions, storage, icons, viewport), `index.html` (required entry), optional `assets/`, `media/`, `scripts/`, `styles/`, and — written only by viewers — a `userdata/` region holding the user's own content (`userdata/store.json` plus content-addressed `userdata/blobs/`), so the file carries both the app and the work done in it. Viewers keep each opened file in a library under a name the user chooses; updating the app keeps the user's content.
 
 ## Making a bundle (for AI tools)
 
 If you are an AI tool asked to build, edit or pack a `.pweb`, read the authoring guide first: https://github.com/portableweb/spec/blob/main/spec/AUTHORING.md
 
-In short: only local files (no CDN scripts, fonts or iframes; no `eval`; no service workers); standard web APIs; declare every capability in `manifest.permissions` with a justification and handle denial; list the user's own content under `storage.document` so it is saved inside the file; when editing an existing bundle keep its manifest `id` and `userdata/`, raise `version`, and set `created` to now (it dates this version). A no-dependency packer: https://github.com/portableweb/spec/blob/main/scripts/pack_pweb.py
+In short: only local files (no CDN scripts, fonts or iframes; no `eval`; no service workers); standard web APIs; declare every capability in `manifest.permissions` with a justification and handle denial; list the user's own content under `storage.document` so it is saved inside the file, and non-secret settings or progress that should survive an update under `storage.retained`; for games across devices in one room, declare `nearby` (experimental, Bluetooth, no internet: `navigator.portableweb.nearby`; the viewer does discovery, pairing, encryption and transport); when editing an existing bundle keep its manifest `id` and `userdata/`, raise `version`, and set `created` to now (it dates this version). No-dependency tools: https://github.com/portableweb/spec/blob/main/scripts/pweb.py (pack, validate, bump) and a minimal packer, https://github.com/portableweb/spec/blob/main/scripts/pack_pweb.py
 
 ## Who it's for
 
@@ -39,7 +39,7 @@ Developers, AI tools and their users, teachers and students, researchers, scient
 
 - W3C Portable Web Content Format (PortableWeb) Community Group: https://www.w3.org/community/portableweb/
 - IETF Internet-Draft (draft-selvaraj-portableweb-format): https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/
-- Status: v0.1 draft. Container and manifest defined in the published Internet-Draft; sandbox, storage, signing, and an offline peer-to-peer channel (Bluetooth / Wi-Fi Direct) are forthcoming. Longer-term exploratory directions: digital signatures, optional encryption, local device channels, package-to-package communication, package repositories, native OS integration.
+- Status: v0.2 draft in progress (container, manifest, the user-data region inside the file, append saves, ZIP64, application digest and viewer libraries); the published Internet-Draft is -01 (v0.1), with -02 to follow. Experimental in the reference viewers: an offline nearby channel between devices over Bluetooth (`nearby`). Forthcoming companion specifications: runtime sandbox, storage algorithms, signing, and nearby communication. Longer-term directions: optional encryption, package repositories, native OS integration.
 - Tooling today: a browser-based web app (installable PWA) is available now to open, pack, validate, and scaffold `.pweb` bundles. Native viewers for desktop and mobile are in development.
 
 ## FAQ (short answers)
