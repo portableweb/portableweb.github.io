@@ -1,5 +1,5 @@
 /* PortableWeb PWA service worker */
-const CACHE = 'portableweb-v36';
+const CACHE = 'portableweb-v37';
 const DB_NAME = 'portableweb';
 const STORE = 'bundle-files';
 
