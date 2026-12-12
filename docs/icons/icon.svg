@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" role="img" aria-label="PortableWeb"><defs><clipPath id="pwi-round"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#pwi-round)"><svg x="0" y="0" width="120" height="120" viewBox="0 0 72 72" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="translate(-18 -18)">
-    <defs>
-    <radialGradient id="yellow-background" gradientUnits="userSpaceOnUse" cx="28.08" cy="24.48" r="85.68"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".40" stop-color="#F2F4F7"/><stop offset=".74" stop-color="#F2F4F7"/><stop offset="1" stop-color="#F2F4F7"/></radialGradient>
-    </defs>
-    <rect width="108" height="108" fill="url(#yellow-background)"/>
-  <g id="tilted-foreground" transform="rotate(-20 54 54)">
-<g transform="translate(21.6000 21.6000) scale(0.253125)"><g id="window-mark"><g id="window-outline"/><g transform="scale(16)"><g transform="translate(8 8) scale(0.8) translate(-8 -8)"><defs><linearGradient id="pwf-page" x1="8" y1="5" x2="8" y2="15" gradientUnits="userSpaceOnUse"><stop stop-color="#3199EB"/><stop offset="1" stop-color="#1E73BD"/></linearGradient><linearGradient id="pwf-fold" x1="10" y1="10" x2="13" y2="13" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD21A"/><stop offset="1" stop-color="#D19A00"/></linearGradient></defs><path id="title-bar" d="M3 1A2 2 0 0 0 1 3V5H15V3A2 2 0 0 0 13 1H3Z" fill="#104C88"/><path id="page-body" d="M1 5V13A2 2 0 0 0 3 15H10V12A2 2 0 0 1 12 10H15V5H1Z" fill="url(#pwf-page)"/><path id="folded-corner" d="M10 15V12A2 2 0 0 1 12 10H15L10 15Z" fill="url(#pwf-fold)"/><g id="window-controls" fill="#FFFFFF"><circle cx="3" cy="3" r="0.6"/><circle cx="6" cy="3" r="0.6"/><circle cx="9" cy="3" r="0.6"/></g></g></g></g></g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" role="img" aria-label="PortableWeb"><defs><clipPath id="pwi-round"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#pwi-round)"><svg x="0" y="0" width="120" height="120" viewBox="0 0 1024 1024" xmlns:xlink="http://www.w3.org/1999/xlink"><rect id="porcelain" width="1024" height="1024" fill="#EEF2F7"/>
+  <g id="window" transform="translate(514 506) rotate(-20) scale(44) translate(-9 -8.125)">
+    <path id="window-face" d="M2.8 1H15.2A1.8 1.8 0 0 1 17 2.8V10L11.75 15.25H2.8A1.8 1.8 0 0 1 1 13.45V2.8A1.8 1.8 0 0 1 2.8 1Z" fill="#1084EB"/>
+    <path id="title-bar" d="M1 4.8V2.8A1.8 1.8 0 0 1 2.8 1H15.2A1.8 1.8 0 0 1 17 2.8V4.8Z" fill="#08438B"/>
+    <path id="folded-corner" d="M11.75 15.25V11.8A1.8 1.8 0 0 1 13.55 10H17L11.75 15.25Z" fill="#F6B509"/>
+    <g id="buttons" fill="#FFFFFF">
+      <circle id="button-1" cx="3.55" cy="2.91" r="0.6"/>
+      <circle id="button-2" cx="5.79" cy="2.91" r="0.6"/>
+      <circle id="button-3" cx="8.03" cy="2.91" r="0.6"/>
+    </g>
   </g></svg></g></svg>
