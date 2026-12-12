@@ -50,7 +50,7 @@ Developers, AI tools and their users, teachers and students, researchers, scient
 - No file access: no filesystem access, per-bundle storage, deny-by-default permissions.
 - Built with normal web tools: any HTML/CSS/JS plus a `manifest.json`, zipped per spec.
 - JavaScript is fully allowed, inside the sandbox.
-- Licences: the spec is CC-BY 4.0 and the pweb.py tooling MIT (anyone can make .pweb files); the PortableWeb viewer apps are free to use and proprietary.
+- Licences: the spec is CC-BY 4.0 and the pweb.py tooling MIT (anyone can make .pweb files); the PortableWeb viewer apps are free to use and proprietary. PortableWeb™ and the icon are trademarks of Omprakash Selvaraj; patent applications pending. Details: https://portableweb.org/legal/
 - AI can generate `.pweb` files: the format is vendor-neutral.
 
 ## Links
