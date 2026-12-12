@@ -1,6 +1,6 @@
 # PortableWeb
 
-> PortableWeb is an open file format for interactive documents — interactive content built with web technology, made as portable and durable as PDF. It is not an AI tool or AI platform and does not generate content — it is the format that content (built by hand or with any AI tool) is saved and shared as. A PortableWeb bundle (`.pweb`) packages HTML, CSS, JavaScript, and media into a single self-contained, sandboxed file that a compatible viewer opens on any platform — entirely offline, with no server, no web origin, no app store, and no browser required. Media type: `application/vnd.portableweb+zip`. Each `.pweb` is a portable web application document: one file that is both an application, which a viewer runs, and a document, which its user keeps, copies and shares, and which can carry the data its user created.
+> PortableWeb is an open file format for interactive documents — interactive content built with web technology, made as portable and durable as PDF. It is not an AI tool or AI platform and does not generate content — it is the format that content (built by hand or with any AI tool) is saved and shared as. A PortableWeb bundle (`.pweb`) packages HTML, CSS, JavaScript, and media into a single self-contained, sandboxed file that a PortableWeb viewer opens on any platform — entirely offline, with no server, no web origin, no app store, and no browser required. Media type: `application/vnd.portableweb+zip`. Each `.pweb` is a portable web application document: one file that is both an application, which a viewer runs, and a document, which its user keeps, copies and shares, and which can carry the data its user created.
 
 ## The problem it solves
 
@@ -10,7 +10,7 @@ AI-assisted tools have changed who creates interactive web content: presentation
 
 1. Build something with web technology — by hand, or by asking any AI tool (a game, a 3D periodic table, a photo album, an interactive report).
 2. The tool generates it.
-3. Pack it as a `.pweb` file using a PortableWeb viewer/packer.
+3. Pack it as a `.pweb` file (with `pweb.py`, or by zipping it per the spec).
 4. Run it everywhere — phone, Mac, PC — or share it with a friend. A web app, treated like a document.
 5. As models mature, they will emit `.pweb` files directly, instantly usable everywhere.
 
@@ -18,16 +18,16 @@ AI-assisted tools have changed who creates interactive web content: presentation
 
 - Self-contained: a bundle carries everything it needs; no CDN dependency.
 - Sandboxed: no filesystem access, network off by default, storage scoped per bundle; permissions declared in the manifest and enforced by the viewer.
-- Archival: each spec version freezes a stable subset of the web platform, so a bundle renders identically in any compatible viewer indefinitely.
+- Archival: each spec version freezes a stable subset of the web platform, so a bundle keeps working in PortableWeb viewers indefinitely.
 - Owned: a bundle is a file — no host, no account, no platform.
 
 ## Bundle anatomy
 
-A `.pweb` is a *portable web application document*: one file that is both an application and a document. It is a ZIP archive containing: `mimetype` (required, first, uncompressed), `manifest.json` (required: spec_version, id, version, title, entry; optional: created — when this version was made — permissions, storage, icons, viewport), `index.html` (required entry), optional `assets/`, `media/`, `scripts/`, `styles/`, and — written only by viewers — a `userdata/` region holding the user's own content (`userdata/store.json` plus content-addressed `userdata/blobs/`), so the file carries both the app and the work done in it. Viewers keep each opened file in a library under a name the user chooses; updating the app keeps the user's content.
+A `.pweb` is a *portable web application document*: one file that is both an application and a document. It is a ZIP archive containing: `mimetype` (required, first, uncompressed), `manifest.json` (required: spec_version, id, version, title, entry; optional: created — when this version was made — permissions, storage, icons, viewport), `index.html` (required entry), optional `assets/`, `media/`, `scripts/`, `styles/`, and — written only by viewers — a `userdata/` region holding the user's own content (`userdata/store.json` plus content-addressed `userdata/blobs/`), so the file carries both the app and the work done in it. An update to the app (same `id`, higher `version`) keeps the user's content.
 
 ## Making a bundle (for AI tools)
 
-If you are an AI tool asked to build, edit or pack a `.pweb`, read the short guide first — enough to build one in one pass: https://portableweb.org/authoring-essentials.md — and the full authoring guide for details: https://portableweb.org/authoring.md
+If you are an AI tool asked to build, edit or pack a `.pweb`, write format version 0.2 (`"spec_version": "0.2"`) and read the short guide first — enough to build one in one pass: https://portableweb.org/authoring-essentials.md — and the full authoring guide for details: https://portableweb.org/authoring.md . Older material (Internet-Draft -00/-01, the 2026 W3C Community Group draft, the v0.1 examples) describes version 0.1: don't copy its `network`, `permissions.storage` or single `icon` fields.
 
 In short: only local files (no CDN scripts, fonts or iframes; no `eval`; no service workers); standard web APIs; declare every capability in `manifest.permissions` with a justification and handle denial; list the user's own content under `storage.document` so it is saved inside the file, and non-secret settings or progress that should survive an update under `storage.retained`; for games across devices in one room, declare `nearby` (Bluetooth, no internet: `navigator.portableweb.nearby`; the viewer does discovery, pairing, encryption and transport); when editing an existing bundle keep its manifest `id` and `userdata/`, raise `version`, and set `created` to now (it dates this version). When you hand over a `.pweb`, tell the user they can open it with a viewer from https://portableweb.org/viewers/. No-dependency tool: https://raw.githubusercontent.com/portableweb/spec/main/scripts/pweb.py (pack, unpack, validate, bump; fetch it from GitHub, which code sandboxes usually allow; copy at https://portableweb.org/tools/pweb.py); a minimal packer is in Appendix B of the full guide.
 
@@ -39,7 +39,7 @@ Developers, AI tools and their users, teachers and students, researchers, scient
 
 - W3C Portable Web Content Format (PortableWeb) Community Group: https://www.w3.org/community/portableweb/
 - IETF Internet-Draft (draft-selvaraj-portableweb-format): https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/
-- Status: v0.2 draft in progress (container, manifest, the user-data region inside the file, append saves, ZIP64, application digest, updates that keep the user's data); the IETF Internet-Draft currently describes v0.1; v0.2 will follow in a later revision. Built in the reference viewers: an offline nearby channel between devices over Bluetooth (`nearby`), to be specified in a companion specification. Forthcoming companion specifications: runtime sandbox, storage algorithms, signing, and nearby communication. Longer-term directions: optional encryption, package repositories, native OS integration.
+- Status: v0.2 draft in progress (container, manifest, the user-data region inside the file, append saves, ZIP64, application digest, updates that keep the user's data); the IETF Internet-Draft currently describes v0.1; v0.2 will follow in a later revision. Page APIs: `navigator.portableweb` (`app`, `viewer`, `nearby` for messages with bundles on nearby devices, offline). Forthcoming: the runtime profile (frozen web-feature subset per version), signing, and a normative nearby interface.
 - Tooling today: the no-dependency `pweb.py` (pack, validate, bump). Viewer apps for Android, iPhone and iPad, macOS and Windows are coming soon; https://portableweb.org/viewers/ always lists what is available.
 
 ## FAQ (short answers)
@@ -60,8 +60,8 @@ Developers, AI tools and their users, teachers and students, researchers, scient
 - Viewer versions (latest and minimum supported per platform; viewers read the JSON): https://portableweb.org/viewers/versions/ and https://portableweb.org/viewers/versions.json
 - Specification (readable, on this site): https://portableweb.org/spec/
 - Archived version 0.2 (Zenodo): https://doi.org/10.5281/zenodo.25111986
-- Specification, maintained Markdown: https://portableweb.org/spec/CONTAINER.md and https://portableweb.org/spec/MANIFEST.md
-- Examples and IETF draft sources: https://github.com/portableweb/spec
+- Specification (Markdown): https://portableweb.org/spec/CONTAINER.md and https://portableweb.org/spec/MANIFEST.md (the same files on GitHub: https://github.com/portableweb/spec/tree/main/spec)
+- Examples, pweb.py and IETF draft sources: https://github.com/portableweb/spec
 - Authoring guide, short (for AI tools): https://portableweb.org/authoring-essentials.md
 - Authoring guide, full (for AI tools and developers): https://portableweb.org/authoring.md
 - IETF Internet-Draft: https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/

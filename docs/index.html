@@ -78,8 +78,8 @@
         "alternateName": ".pweb",
         "termCode": "application/vnd.portableweb+zip",
         "url": "https://portableweb.org/",
-        "description": "An open file format that packages the HTML, CSS, JavaScript, and media of an interactive experience into a single self-contained, sandboxed bundle. A .pweb file is opened by a compatible viewer on any platform, entirely offline, without a server, a web origin, an app store, or a browser. It is content-model agnostic: a bundle may hold a game, a presentation, a simulation, a 3D experience, a scientific model, a report, or a book.",
-        "inDefinedTermSet": "https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/"
+        "description": "An open file format that packages the HTML, CSS, JavaScript, and media of an interactive experience into a single self-contained, sandboxed bundle. A .pweb file is opened by a PortableWeb viewer on any platform, entirely offline, without a server, a web origin, an app store, or a browser. It is content-model agnostic: a bundle may hold a game, a presentation, a simulation, a 3D experience, a scientific model, a report, or a book.",
+        "inDefinedTermSet": "https://portableweb.org/spec/"
       },
       {
         "@type": "TechArticle",
@@ -117,7 +117,7 @@
             "name": "What is PortableWeb?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "PortableWeb is an open file format for interactive web content. A PortableWeb bundle (.pweb) packages HTML, CSS, JavaScript, and media into a single file that a compatible viewer opens in a sandboxed window on any platform, entirely offline, without a server, a web origin, an app store, or a browser."
+              "text": "PortableWeb is an open file format for interactive web content. A PortableWeb bundle (.pweb) packages HTML, CSS, JavaScript, and media into a single file that a PortableWeb viewer opens in a sandboxed window on any platform, entirely offline, without a server, a web origin, an app store, or a browser."
             }
           },
           {
@@ -125,7 +125,7 @@
             "name": "What is a .pweb file?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A .pweb file is a PortableWeb bundle: a ZIP archive (media type application/vnd.portableweb+zip) containing a mimetype marker, a manifest.json, an index.html entry point, and any assets. It behaves like a document — you can save, copy, email, archive, or AirDrop it — and it runs the same offline, on any compatible viewer, indefinitely."
+              "text": "A .pweb file is a PortableWeb bundle: a ZIP archive (media type application/vnd.portableweb+zip) containing a mimetype marker, a manifest.json, an index.html entry point, and any assets. It behaves like a document — you can save, copy, email, archive, or AirDrop it — and it runs the same offline, on any PortableWeb viewer, indefinitely."
             }
           },
           {
@@ -429,7 +429,7 @@
     <h2>PortableWeb is that unit.</h2>
     <p>
       A PortableWeb bundle (<code>.pweb</code>) packages the HTML, CSS, JavaScript, and media
-      of an interactive experience into <em>one file</em>. A compatible viewer opens it in its
+      of an interactive experience into <em>one file</em>. A PortableWeb viewer opens it in its
       own sandbox &mdash; on desktop, mobile, or anywhere &mdash; entirely offline, with no web
       server and no server-hosted origin.
     </p>
@@ -473,7 +473,7 @@
       </div>
       <div class="anatomy-row">
         <span class="filename">manifest.json <span class="req">&middot; required</span></span>
-        <span class="desc">id, version, title, entry point, declared permissions, rights.</span>
+        <span class="desc">id, version, title, entry point, icons, the storage declaration, declared permissions.</span>
       </div>
       <div class="anatomy-row">
         <span class="filename">index.html <span class="req">&middot; required</span></span>
@@ -486,6 +486,10 @@
       <div class="anatomy-row">
         <span class="filename">scripts/ styles/</span>
         <span class="desc">Recommended: JavaScript modules and stylesheets.</span>
+      </div>
+      <div class="anatomy-row">
+        <span class="filename">userdata/ &middot; reserved</span>
+        <span class="desc">The user&rsquo;s own data, saved inside the file for the keys the manifest declares.</span>
       </div>
     </div>
   </section>
@@ -655,7 +659,7 @@
       </a>
       <a class="link-card" href="/spec/">
         <div class="link-card-top"><span class="link-title">Read the spec on this site</span><span class="link-arrow" aria-hidden="true">&rarr;</span></div>
-        <p class="link-desc">A readable companion page to the Internet-Draft &mdash; container format, manifest schema, and security considerations.</p>
+        <p class="link-desc">Format version 0.2 &mdash; container, manifest, user data in the file, permissions and page APIs. Archived on Zenodo.</p>
       </a>
     </div>
   </section>
@@ -667,15 +671,15 @@
     <div class="roadmap">
       <div class="roadmap-item">
         <div class="roadmap-version">v0.1</div>
-        <div class="roadmap-body"><h3>Container &amp; manifest <em>(here today)</em></h3><p>The ZIP layout, the mimetype convention, the manifest schema, the media-type registration. Specified in the IETF draft, with the first example bundles public.</p></div>
+        <div class="roadmap-body"><h3>Container &amp; manifest</h3><p>The ZIP layout, the mimetype convention, the manifest schema, the media-type registration (May 2026).</p></div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-version">v0.2</div>
+        <div class="roadmap-body"><h3>User data, permissions &amp; page APIs <em>(here today, draft)</em></h3><p>The user&rsquo;s data saved inside the file, the storage declaration, updates that keep the user&rsquo;s data, permissions with site lists, and the page APIs &mdash; including messages between bundles on nearby devices, offline.</p></div>
       </div>
       <div class="roadmap-item">
         <div class="roadmap-version future">Next</div>
-        <div class="roadmap-body"><h3>Sandbox &amp; runtime profile</h3><p>The formal sandbox spec and the frozen subset of HTML/CSS/JS allowed per version. First cross-platform reference viewer.</p></div>
-      </div>
-      <div class="roadmap-item">
-        <div class="roadmap-version future">Then</div>
-        <div class="roadmap-body"><h3>Storage, signing &amp; peer channels</h3><p>Per-bundle isolated storage &mdash; including the option for user data to live <em>inside</em> the file, so a journal&rsquo;s entries travel with the journal &mdash; cryptographic signing, and a permission-gated local channel (Bluetooth, Wi-Fi Direct) for offline multiplayer and collaboration.</p></div>
+        <div class="roadmap-body"><h3>Runtime profile &amp; signing</h3><p>The frozen subset of HTML/CSS/JS per version, optional cryptographic signing, and a normative definition of the nearby interface.</p></div>
       </div>
       <div class="roadmap-item">
         <div class="roadmap-version future">v1.0</div>
@@ -689,10 +693,7 @@
           <div class="beyond-chips">
             <span>Digital signatures</span>
             <span>Optional encryption</span>
-            <span>Local device channels</span>
-            <span>Package-to-package communication</span>
             <span>Package repositories</span>
-            <span>Native OS integration</span>
           </div>
         </div>
       </div>
@@ -714,7 +715,7 @@
       </div>
       <div class="state-row">
         <span class="st done">Open</span>
-        <div class="state-body"><h3>Specification &amp; tooling</h3><p>Spec (CC-BY&nbsp;4.0), example bundles, and open-source tooling, all developed in public on GitHub.</p></div>
+        <div class="state-body"><h3>Specification &amp; tooling</h3><p>Spec (CC-BY&nbsp;4.0) on this site and GitHub, example bundles, and the open-source pweb.py tool.</p></div>
       </div>
       <div class="state-row">
         <span class="st wip">Coming soon</span>
@@ -791,7 +792,7 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-meta">
-        <span>PortableWeb &middot; v0.1 Draft &middot; 2026</span>
+        <span>PortableWeb &middot; v0.2 Draft &middot; 2026</span>
         <span>
           <a href="/spec/">Spec</a> &middot;
           <a href="/viewers/">Viewers</a> &middot;
