@@ -2,13 +2,12 @@
 
 # Portable Web Content Format (PortableWeb) — Container Specification
 
-**Version:** 0.2 (Draft)
-**Status:** Pre-release. Breaking changes may occur until v1.0.
-**Date:** 2026-11-11
-**Editor:** Omprakash Selvaraj
-**Canonical URL:** <https://portableweb.org/spec/CONTAINER.md> (this is the maintained copy; readable page: <https://portableweb.org/spec/>)  
-**Archive:** [Zenodo record 20618881](https://zenodo.org/records/20618881)
-**IETF Internet-Draft:** [draft-selvaraj-portableweb-format-02](https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/)
+**Version:** 0.2 (Draft)  
+**Status:** Pre-release. Breaking changes may occur until v1.0.  
+**Date:** 2026-12-12  
+**Editor:** Omprakash Selvaraj  
+**Current version:** <https://portableweb.org/spec/CONTAINER.md> (readable summary: <https://portableweb.org/spec/>)  
+**Archived version:** [doi:10.5281/zenodo.25111986](https://doi.org/10.5281/zenodo.25111986) (this version, 0.2 draft, 2026-12-12)
 
 ---
 
@@ -16,7 +15,7 @@
 
 A **PortableWeb bundle** (`.pweb`) is a single file containing all the HTML, CSS,
 JavaScript, and media needed to render an interactive experience, packaged in
-a way that can be opened by any compatible viewer application on any platform,
+a way that can be opened by a PortableWeb viewer on any platform,
 entirely offline, without a web server and without requiring a server-hosted
 Web origin.
 
@@ -30,16 +29,13 @@ PortableWeb treats interactive web content as a **portable, stateful,
 user-owned document**: a bundle is opened directly as a file, may carry
 its user's data inside the file, keeps other state in the viewer on the
 user's device, and has well-defined copy, share, and archival semantics.
-This *portable lifecycle* is the format's primary model. A viewer may also
-keep bundles in a *library* of user-named instances that can be updated
-(the *library lifecycle*, Internet-Draft §4.2); deeper integration with the
-host system is reserved (Internet-Draft §4.3).
+How a viewer keeps, lists or updates the bundles a user has opened is up
+to the viewer and is not part of this specification.
 
 This document defines the **container format**: how the bytes inside a `.pweb`
-file are organized, what files must exist, how the archive is validated, and
-how a viewer identifies and processes the bundle. The manifest schema is
-defined in `MANIFEST.md`. The runtime sandbox, permission enforcement, and
-storage algorithms are defined in companion specifications.
+file are organized, what files must exist, how a bundle is identified,
+and how the archive is validated. The manifest schema and the page
+interface are defined in `MANIFEST.md`.
 
 A PortableWeb bundle is content-model agnostic — it may contain a
 presentation, game, simulation, educational explainer, personal tool, or any
@@ -63,9 +59,9 @@ in this document are to be interpreted as described in RFC 2119.
   and a document at once.
 - **Bundle** — a single `.pweb` file conforming to this specification; a
   portable web application document.
-- **Viewer** — software that opens, renders, and sandboxes a bundle.
+- **Viewer** — the app that opens and runs bundles.
 - **Manifest** — the `manifest.json` file at the root of a bundle archive.
-- **Entry file** — the HTML file the viewer loads first, declared in the manifest.
+- **Entry file** — the HTML file loaded first, declared in the manifest.
 - **Package boundary** — the set of files contained within a bundle. Resources outside this boundary are external resources.
 - **Application region** — the immutable portion of a bundle: every entry except those under `userdata/` (§7).
 - **User-data region** — the mutable portion of a bundle: entries under the reserved `userdata/` path (§7).
@@ -78,8 +74,8 @@ in this document are to be interpreted as described in RFC 2119.
 
 The file extension, a declared media type, and the ZIP magic bytes are
 **candidate-identification hints only** — the ZIP signature is shared by
-every ZIP-based format. A viewer **MUST** validate a candidate file per
-§4 and §8 before executing any content from it.
+every ZIP-based format. A candidate file is validated per §4 and §8
+before any content from it runs.
 
 ## 4. Container format
 
@@ -90,12 +86,11 @@ File profile is RECOMMENDED. Specifically:
 
 - The archive **MUST NOT** be encrypted.
 - The archive **MUST NOT** be split across multiple files.
-- Entries **MUST** use compression method STORED (0) or DEFLATE (8). A
-  viewer **MAY** reject archives using any other compression method.
+- Entries **MUST** use compression method STORED (0) or DEFLATE (8).
 - File and directory names inside the archive **MUST** use forward slashes
   (`/`) as path separators, encoded in UTF-8.
-- Viewers **MUST** read ZIP64 records (APPNOTE 4.3.14–4.3.15 end record
-  and locator, 4.5.3 extra field). Writers **SHOULD** use them only where a
+- ZIP64 records (APPNOTE 4.3.14–4.3.15 end record and locator, 4.5.3
+  extra field) are part of the format. Writers **SHOULD** use them only where a
   value does not fit the classic fields (an entry, offset or directory of
   4 GiB or more, 65,535 entries or more). A classic field **MUST** either
   equal its ZIP64 value or be the value that defers to it (0xFFFF or
@@ -108,8 +103,8 @@ File profile is RECOMMENDED. Specifically:
 
 ### 4.2 Validation rules
 
-A viewer **MUST** reject a candidate bundle whose archive violates any of
-the following:
+A bundle's archive **MUST** satisfy all of the following; an archive that
+does not is invalid and is not opened:
 
 - Entry names **MUST NOT** contain absolute paths (a leading `/`), drive
   letters, or backslash (`\`) path separators.
@@ -129,23 +124,20 @@ the following:
   used — CRC-32 and sizes); entries **MUST NOT** overlap; and an entry's
   content **MUST** match its declared size and CRC-32 when read.
 
-A viewer **MUST** enforce implementation-defined limits on total
-uncompressed size, individual entry size, file count, path length, path
-depth, and compression ratio, and **MUST** reject archives exceeding them.
-Viewers **SHOULD** document their limits. The reference viewer's, which
-bundles can rely on: at most 20,000 entries; 512 MiB per entry and 2 GiB
-in total, uncompressed; 1,024 bytes per name, 255 per path segment, 32
-segments deep; and no entry over 1 MiB that expands more than 200 times.
+A bundle **SHOULD** stay within these limits, so it opens everywhere: at
+most 20,000 entries; 512 MiB per entry and 2 GiB in total, uncompressed;
+1,024 bytes per name, 255 per path segment, 32 segments deep; and no entry
+over 1 MiB that expands more than 200 times. Archives far beyond them may
+be refused as unsafe.
 
 The application digest and every other comparison of bundles are defined
 only for archives that pass these rules: names are hashed after NFC, and
 are unique after NFC.
 
-Resource paths are case-sensitive, package-relative paths. A viewer
-**MUST NOT** serve any resource that resolves outside the package
-boundary, and **MUST NOT** rely on platform filesystem behavior
-(case-insensitive matching, symlink resolution, separator translation)
-when resolving paths.
+Resource paths are case-sensitive, package-relative paths, and never
+resolve outside the package boundary. Bundles **MUST NOT** rely on
+platform filesystem behavior (case-insensitive matching, symlink
+resolution, separator translation).
 
 ### 4.3 The `mimetype` entry
 
@@ -174,8 +166,9 @@ defined in `MANIFEST.md`. At minimum, the manifest declares:
 - The entry HTML file path.
 - Any declared permissions.
 
-The manifest is processed by the viewer in a privileged context. Viewers
-**SHOULD NOT** serve the manifest bytes to bundle content.
+Bundle content **SHOULD NOT** read `manifest.json` as a resource; its own
+`id`, `version` and `title` are available as `navigator.portableweb.app`
+(`MANIFEST.md` §7.3).
 
 ### 4.5 The entry file
 
@@ -183,8 +176,8 @@ A bundle **MUST** contain the file referenced by the manifest's `entry`
 field. The entry file **MUST** have a `.html` or `.htm` extension and **MUST**
 be valid HTML5.
 
-The entry file is loaded by the viewer in a sandboxed context. All other
-files in the bundle are addressable from the entry file using relative paths.
+The entry file is loaded first, in a sandbox. All other files in the
+bundle are addressable from it using relative paths.
 
 ## 5. Recommended file layout
 
@@ -222,30 +215,23 @@ A bundle is divided into two regions:
 
 **The application region** is every entry except those under `userdata/`.
 It contains the author-supplied application: the mimetype, manifest, entry
-file, and all packaged resources. The application region is immutable
-during rendering: viewers **MUST NOT** allow bundle content to modify it.
+file, and all packaged resources. It never changes while the bundle runs.
 
 **The user-data region** is the set of entries under the reserved
 `userdata/` path. It holds the document data of bundles that declare it
-(`storage.document`, `MANIFEST.md` §6). Viewers write to
-this region on behalf of the user through the mechanisms defined in the
-companion `STORAGE` specification; bundle content never writes to the
-archive directly.
+(`storage.document`, `MANIFEST.md` §6). Bundle content reaches it only
+through `localStorage` and IndexedDB; it never writes to the archive
+directly and is never served the region's entries as resources.
 
 Rules:
 
-- A bundle that declares no document data **SHOULD NOT** contain a
-  `userdata/` region; viewers **MUST NOT** create one for it.
+- A bundle that declares no document data has no `userdata/` region.
 - Publisher signatures (companion `SIGNING` specification) **MUST** cover
   the application region — including the manifest and its storage
   declaration — and **MUST NOT** cover the user-data region, so ordinary
   use does not invalidate the publisher's signature.
-- Viewers **MUST NOT** rewrite the archive on every storage mutation.
-  Updates to the user-data region are staged outside the file and
-  committed in batches (§7.2).
-- Viewers **MUST NOT** serve entries of the user-data region to bundle
-  content as resources; content reaches its document data only through the
-  storage APIs the viewer provides.
+- Changes to the user-data region are saved into the file in one of the
+  two forms of §7.2.
 
 ### 7.1 Layout of the user-data region
 
@@ -254,22 +240,21 @@ Rules:
 | `userdata/store.json` | The **store document**, UTF-8 JSON: `format_version` (`"0.1"`), `bundle_id` (the manifest `id`), `updated` (ISO 8601), `local_storage` (object of the declared `localStorage` keys and their string values) and, when the bundle declares IndexedDB stores, `indexeddb` (database schemas and records of the declared stores). The same document is the `.pwebdata` export format. |
 | `userdata/blobs/<sha256>` | One entry per binary value of an IndexedDB record (Blob, File, ArrayBuffer, typed array), named by the lowercase hex SHA-256 of its bytes and referenced from `store.json` by that hash. Content-addressed: identical values are stored once. Written STORED (photos and audio are already compressed). |
 
-No other entry under `userdata/` is defined by this version. Viewers
-**MUST** ignore entries they do not understand when reading, and a viewer
-that rewrites the region **MAY** drop them. The detailed schema of the
+No other entry under `userdata/` is defined by this version. Readers
+ignore entries they do not understand, and they may be dropped when the
+region is rewritten. The detailed schema of the
 store document is defined in the companion `STORAGE` specification.
 
-### 7.2 Committing user-data changes
+### 7.2 Saved changes in the file
 
-A viewer commits a batch of changes in one of two ways:
+Saved changes take one of two forms:
 
 1. **Full rewrite.** The archive is rebuilt with the application region
    copied unchanged (same entries, order, compressed bytes and CRCs) and a
-   new user-data region, then replaces the file atomically (temp file +
-   fsync + rename, or platform equivalent).
+   new user-data region.
 2. **Append commit.** Only the changed user-data entries, followed by a
    new central directory and end-of-central-directory (EOCD) record, are
-   written at the end of the file:
+   added at the end of the file:
 
    ```
    [mimetype][manifest][app…][userdata…][CD₁][EOCD₁]
@@ -286,40 +271,23 @@ A viewer commits a batch of changes in one of two ways:
    ```
 
    where `seq` increases by one per commit and `cd-crc32` is the CRC-32 of
-   the bytes of the central directory that EOCD points to. The viewer
-   **MUST** make the new entries durable before writing the directory and
-   EOCD (write entries, flush, write directory and EOCD, flush), and
-   **MUST** first drop any bytes after the last complete commit (an
-   interrupted earlier commit).
+   the bytes of the central directory that EOCD points to.
 
-**Reading.** A reader takes the last EOCD in the file. If it carries a
-commit record whose `cd-crc32` does not match its directory, or the file
-ends in an incomplete commit, the reader **MUST** fall back to the latest
-earlier EOCD whose commit record does match (or that has none). An EOCD
-without a commit record is read as in any ZIP file. Ordinary ZIP tools see
-only the latest directory, so an append-committed bundle remains a valid
-ZIP archive.
+**Reading.** A reader takes the last EOCD in the file. Ordinary ZIP tools
+see only that directory, so an append-committed bundle remains a valid
+ZIP archive. If its commit record does not match its directory, the file
+ends in an incomplete commit (an interrupted save): such a file, or one
+with bytes after its last EOCD, is **not valid for sharing**, because
+different readers could read it as different bundles.
 
-This fallback is recovery from an interrupted save, so it applies to the
-viewer's own working copy. A file that leaves the viewer was compacted
-first (below), so it never needs it. A viewer **SHOULD** refuse a file
-received from elsewhere (opened from outside, added, received from
-another device) that needs the fallback, or that has bytes after its last
-EOCD: the viewer would read an earlier directory while other ZIP tools
-read the last one, so one file could be two different bundles.
-Validators **SHOULD** report such files.
-
-**Compaction.** Superseded entries and earlier directories remain as
-unreferenced bytes until the next full rewrite. Viewers **SHOULD** do a
-full rewrite when unreferenced bytes exceed a fraction of the file (the
-reference viewer uses a quarter), and **MUST** do one when user data has
-been deleted and when the bundle is closed, so a closed file never keeps
-earlier versions or deleted user data. Append commits are an
-optimisation: a viewer **MAY** always use full rewrites.
+**Shared files.** Superseded entries and earlier directories remain as
+unreferenced bytes until the next full rewrite. A file that is shared or
+exported **MUST** be a full rewrite, so it carries no earlier versions or
+deleted user data.
 
 ## 8. Bundle identification and processing
 
-A viewer **SHOULD** treat a file as a *candidate* PortableWeb bundle if any
+A file is a *candidate* PortableWeb bundle if any
 of the following are true:
 
 1. The file extension is `.pweb`.
@@ -327,24 +295,11 @@ of the following are true:
 3. The first ZIP entry is a STORED file named `mimetype` containing exactly
    `application/vnd.portableweb+zip`.
 
-Candidate identification is a routing hint only. A conforming viewer
-processes a candidate in the following order, and later steps **MUST NOT**
-begin until earlier steps succeed:
-
-1. Identify the candidate file (above).
-2. Validate the ZIP structure and enforce container limits (§4.1–§4.2).
-3. Validate the `mimetype` entry (§4.3).
-4. Parse and validate the manifest (`MANIFEST.md`).
-5. Resolve lifecycle and runtime instance identity (Internet-Draft §4–§5).
-6. Evaluate declared capabilities; refuse or warn on unsupported required
-   capabilities (`MANIFEST.md` §7).
-7. Establish the sandbox and runtime origin (companion `SANDBOX` spec).
-8. Mount packaged resources for resolution within the package boundary.
-9. Initialize storage per the storage declaration (`MANIFEST.md` §6).
-10. Load the entry resource.
-
-A validator implements steps 1–4 and reports results without executing
-content. A viewer **MUST** reject any candidate that fails validation.
+Candidate identification is a hint only. A candidate is opened only after
+its ZIP structure and limits (§4.1–§4.2), its `mimetype` entry (§4.3) and
+its manifest (`MANIFEST.md`) validate; its declared capabilities and
+storage are then applied and its entry file runs in a sandbox. A validator
+checks the first three without executing content.
 
 ## 9. Versioning
 
@@ -353,90 +308,65 @@ This document describes format version **0.2**.
 
 **Before v1.0**, the format is a draft: revisions **MAY** make breaking
 corrections, and every breaking change **MUST** be listed in the
-changelog. Viewers claiming support for format 0.2 **SHOULD** also accept
-0.1 bundles.
+changelog. Bundles declaring 0.1 remain valid.
 
 **From v1.0 onward**, the format is append-only: new features are added in
 new format versions, existing features are never removed, and a bundle
-declaring `spec_version: "1.0"` **MUST** remain openable by any future
-viewer that claims v1.0 support. This guarantee is the foundation of the
-PortableWeb archival promise.
-
-A viewer that does not support a bundle's declared `spec_version` **MUST
-NOT** execute the bundle silently as if it did: it **MUST** either refuse
-with a clear version-mismatch indication, or clearly warn the user before
-attempting best-effort rendering.
+declaring `spec_version: "1.0"` remains valid in every later version.
+This guarantee is the foundation of the PortableWeb archival promise.
 
 ## 10. Interoperability Considerations
 
 PortableWeb bundles are ZIP-based containers with a manifest that identifies
 the package structure, entry resource, declared capabilities, and packaged
-resources. Interoperability depends on viewers interpreting the manifest
-consistently, resolving resource paths consistently, and enforcing package
-boundaries consistently.
+resources.
 
-Implementations **MUST** use UTF-8 for manifest data and resource
-identifiers, and **MUST** treat resource paths as case-sensitive,
-package-relative paths (§4.2).
+Bundles **MUST** use UTF-8 for manifest data and resource identifiers, and
+resource paths are case-sensitive, package-relative paths (§4.2).
 
-PortableWeb bundles may contain common web resource formats including HTML,
-CSS, JavaScript, JSON, images, fonts, audio, and video. Rendering behavior
-may vary between web engines and viewer implementations, particularly for
-optional web platform features, media codecs, and device APIs. Bundle
-authors **SHOULD** use widely supported web standards and **SHOULD** declare
-requested capabilities in the manifest. Viewers **SHOULD** ignore unknown
-manifest fields that are not required for safe processing, and repackaging
-tools **SHOULD** preserve them.
+Bundles may contain common web resource formats including HTML, CSS,
+JavaScript, JSON, images, fonts, audio, and video. Rendering of optional
+web platform features, media codecs and device APIs varies between web
+engines. Bundle authors **SHOULD** use widely supported web standards and
+**SHOULD** declare requested capabilities in the manifest. Unknown
+manifest fields are ignored, and repackaging tools **SHOULD** preserve
+them.
 
-A conforming bundle **SHOULD** be interpretable using only the resources it
-contains, unless the manifest and viewer policy explicitly allow external
-network access.
+A bundle **SHOULD** work from the resources it contains alone, unless its
+manifest declares network access and the user allows it.
 
 ## 11. Security Considerations
 
 PortableWeb files may contain active web content including HTML, CSS,
-JavaScript, WebAssembly, and other resources. Implementations **MUST** treat
-PortableWeb files as untrusted content unless obtained from a verified
-trusted source.
+JavaScript, WebAssembly, and other resources, and are treated as untrusted
+content.
 
 ### Sandboxed execution
 
-PortableWeb content is intended to be rendered by a viewer in a sandboxed
-execution environment with no ambient access to the host application, local
-files, device APIs, credentials, cookies, or other user data except where
-explicitly granted. Viewers **SHOULD**:
-
-- Isolate storage and execution per runtime instance.
-- Restrict or mediate network access according to user or application policy.
-- Prevent script access to the viewer's privileged interface.
-- Apply the security model of the underlying web rendering engine.
-- Prevent active content from escaping the sandbox through navigation, popups,
-  downloads, same-origin confusion, or unrestricted access to host-provided APIs.
-- Deny bundle content the ability to register Service Workers or any other
-  mechanism that would outlive the open session in the portable lifecycle.
+A bundle runs in a sandbox: it has no access to the host, local files,
+device APIs, credentials, cookies, other bundles or the network except
+what its manifest declares and the user allows. It cannot register Service
+Workers or run after it is closed.
 
 ### Permission model
 
-A manifest's declared capabilities are inputs to the viewer's security policy,
-not security guarantees by themselves. Viewers **MUST** apply a deny-by-default
-policy and allow only capabilities permitted by both the manifest and
-viewer/user policy. A `required` marking on a permission (`MANIFEST.md` §7)
-affects what the user is told, never what the bundle is granted.
+A manifest's declared capabilities are a request, not a grant: anything
+undeclared is denied, and a declared capability is available only if the
+user allows it. A `required` marking (`MANIFEST.md` §7) changes what the
+user is told, never what the bundle is granted.
 
 ### Identity and copy semantics
 
-Bundles are freely copyable files. Viewers **MUST NOT** key security state
-(permission grants, storage, credentials, registrations) on the manifest
-`id` alone — independent copies, or a malicious bundle reusing another's
-`id`, would then share security state. Runtime origin and storage keys
-**MUST** incorporate viewer-assigned instance identity.
+Bundles are freely copyable files. The manifest `id` is a claim, not proof
+of authorship: a copy, or another bundle reusing an `id`, shares nothing
+with the original's sign-ins, storage or permissions.
 
 ### Credentials and tokens
 
 Credentials, OAuth tokens, API keys, and similar secrets **MUST NOT** be
 embedded in a portable `.pweb` file, including its user-data region —
-copying or sharing the file would ship the secrets with it. Tokens belong
-in protected external viewer storage keyed to the runtime instance.
+copying or sharing the file would ship the secrets with it. Keep them in
+viewer storage (keys not listed in `storage.document`).
 
 ### Confidentiality and integrity
 
@@ -448,28 +378,18 @@ companion `SIGNING` specification; signature scope follows §7.
 
 ### ZIP container security
 
-The validation rules of §4.2 are mandatory. In particular, implementations
-**MUST** protect against:
-
-- Decompression bombs and excessive memory or disk usage.
-- Duplicate, ambiguous, or normalization-equivalent filenames.
-- Absolute paths and path traversal sequences (`../`).
-- Symbolic links and platform-specific path handling issues.
-- Mismatches between ZIP metadata and actual content.
-
-Implementations **MUST** impose limits on total uncompressed size, file
-count, nesting depth, path length, compression ratio, and individual
-resource size, and **MUST NOT** extract files outside an
-application-controlled storage area.
+The validation rules of §4.2 protect against decompression bombs and
+excessive resource use; duplicate, ambiguous or normalization-equivalent
+names; absolute paths and path traversal (`../`); symbolic links and
+platform-specific path handling; and mismatches between ZIP metadata and
+content. Archives that break them are not opened.
 
 ### User data in shared files
 
-A bundle with document data carries its user's data inside the file.
-Sharing flows **SHOULD** default to asking whether to include or strip the
-user-data region, and viewers **SHOULD** make producing a stripped
-("pristine") copy easy. Before a file leaves the viewer (export, share),
-it **MUST** be compacted (§7.2), so it carries no superseded or deleted
-user data.
+A bundle with document data carries its user's data inside the file, so
+sharing the file shares that data; a copy without the user-data region is
+the application alone. A shared file carries no superseded or deleted user
+data (§7.2).
 
 ## 12. Out of scope (for v0.2)
 
@@ -482,8 +402,6 @@ addressed in companion specifications:
   document schema, restore and sync, locking, quotas, autosave) →
   `STORAGE.md`
 - The frozen subset of web platform features per spec version → `RUNTIME-PROFILE.md`
-- Deeper host integration (background tasks, execution at startup, push
-  delivery, OS registration) → companion specification
 - Cryptographic signing of bundles → `SIGNING.md`
 - Communication between bundles on nearby devices (the `nearby`
   interface and protocol) → `COMMS.md`
@@ -493,16 +411,29 @@ addressed in companion specifications:
 This specification is licensed under
 [Creative Commons Attribution 4.0 International (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-Reference implementations and example bundles published in the PortableWeb
-repositories are licensed under the MIT License unless otherwise stated.
+The specification tools and example bundles in the spec repository are
+licensed under the MIT License. Viewer applications are licensed by their
+authors; the PortableWeb viewer apps are proprietary.
 
 ## 14. Changelog
 
-- **0.2, unreleased revisions** (2026-12-11) — §1, §12: the reserved
-  *installed lifecycle* is replaced by the *library lifecycle* (defined in
-  the Internet-Draft §4.2) and reserved host integration (§4.3); the
-  overview's "within or alongside the file" is reworded (user data in the
-  file, other state in the viewer). No change to conformance.
+- **0.2, unreleased revisions** (2026-12-11, latest) — Public edition
+  written from the bundle's side: requirements are stated for files,
+  writers and readers of the format; viewer procedures (when and how to
+  save, recovery, compaction thresholds, version-mismatch handling,
+  privileged manifest handling, sandbox implementation) are left to
+  viewers. Validation (§4.2), the append-commit form (§7.2) and the
+  archival promise (§9) are unchanged in substance. The reference viewer's
+  limits become the limits bundles should stay within.
+- **0.2, unreleased revisions** (2026-12-11, later) — §13: the MIT licence
+  covers the spec repository's tools and examples; viewer applications are
+  licensed by their authors. No change to conformance.
+- **0.2, unreleased revisions** (2026-12-11) — This public edition covers
+  the file and what authors can rely on: §1 leaves how viewers keep and
+  update bundles to them, §8 shortens the processing order, §11 drops
+  sharing-flow advice; the overview's "within or alongside the file" is
+  reworded (user data in the file, other state in the viewer). No change
+  to the file format.
 - **0.2, unreleased revisions** (2026-11-25) — §1, §2: the term
   **Portable Web Application Document** (*application document*) for what a
   bundle is — an application and a document in one file. Terminology only;
@@ -525,8 +456,7 @@ repositories are licensed under the MIT License unless otherwise stated.
   Unreferenced bytes allowed; ZIP64 not required (§4.1). User-data entries
   are never served to content; files are compacted before they leave the
   viewer.
-- **0.2** (2026-07-24) — Substantial architectural revision, aligned with
-  draft-selvaraj-portableweb-format-02. Container validation raised to
+- **0.2** (2026-07-24) — Substantial architectural revision. Container validation raised to
   MUST-level (path prohibitions, NFC-normalized duplicate rejection,
   STORED/DEFLATE only, mandatory limits) — *breaking correction*.
   Reserved `userdata/` root path; defined immutable application region

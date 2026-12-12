@@ -23,7 +23,6 @@ validate  Errors (the viewer will refuse the file) and warnings (it opens,
 hash      The application digest: SHA-256 over every entry outside
           `userdata/` (names NFC, sorted by UTF-8 bytes, each name and data
           prefixed with its u64 big-endian length). Equal hash = same app.
-          Viewers use it to say "already in your Library as ...".
 bump      Raises the SemVer version in manifest.json, sets "created" to now
           (the manifest describes this version) and prints old -> new.
 
@@ -64,8 +63,7 @@ CAPABILITY_HINTS = [  # (permission, regex in code, what it is)
 ]
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 
-# The reference viewer's limits (viewer core archive-check.ts ARCHIVE_LIMITS;
-# CONTAINER.md §4.2 leaves them implementation-defined).
+# The limits bundles should stay within (CONTAINER.md §4.2).
 LIMITS = {
     "entries": 20_000,
     "entry_bytes": 512 * 1024 * 1024,

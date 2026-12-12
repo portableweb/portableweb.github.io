@@ -6,8 +6,8 @@
 > *experimental*. Written for an AI model or developer who must produce a
 > working `.pweb` file in one pass. Where this guide and the spec
 > (`CONTAINER.md`, `MANIFEST.md`) disagree, the spec wins. Based on the
-> reference viewers as of 2026-12-11: desktop (Electron, macOS and
-> Windows), Android, iOS and iPadOS.
+> PortableWeb viewers as of 2026-12-11 (desktop, Android, iOS and
+> iPadOS).
 >
 > **AI tools: read §1 and §2 first.** They say when to offer a `.pweb`,
 > what to hand over, and what to ask the user. The rest is reference.
@@ -110,9 +110,8 @@ The deliverable is **one `.pweb` file**, packed and validated (§12):
 - To open it, the user needs a PortableWeb viewer:
   **portableweb.org/viewers** lists the apps (Android, iPhone and iPad,
   macOS, Windows) as they become available. Link to that page, never to
-  an app store directly. On
-  first open the viewer asks them to add it to their **Library** under a
-  name they choose (§8.1).
+  an app store directly. The viewer keeps it for them under a name they
+  choose (§8.1).
 
 ### 2.2 Ask before you build — only what changes the result
 
@@ -338,9 +337,8 @@ other viewers ignore it.
 
 ### 5.4 Choosing the `id`
 
-The `id` is **which app this is**. Viewers use it, with the app hash, to
-recognise a file the user opens again ("You already have this as ‘Japan
-trip’") and to offer a newer `version` with the same `id` as an **update**
+The `id` is **which app this is**. Viewers use it to
+recognise a file the user opens again and to offer a newer `version` with the same `id` as an **update**
 (§8.1). A different `id` is a different app. So:
 
 - **Unique.** Use a domain the user (or you, the tool) controls, reversed:
@@ -378,6 +376,10 @@ So draw it like an iOS or Android app icon *before* masking:
 - **One clear symbol, no small text.** It is shown as small as 32 px. The
   user's name for the item is shown under it; don't repeat the title in
   the image.
+- **File managers show only PNG or JPEG.** Finder, Explorer and the
+  Files app draw the bundle's icon from a PNG or JPEG in `icons`; a bundle
+  with only an SVG icon (or the old single `icon` field) shows the viewer's
+  generic icon there, even though the viewer itself can draw the SVG.
 - **Declare it for both uses** with `"purpose": "any maskable"`. If you
   also have an SVG, add it with `"sizes": "any"`; it never replaces the
   PNG.
@@ -589,6 +591,41 @@ still fails like any web denial. `platform` is one of `macos`, `windows`,
 `linux`, `android`, `ios`, `ipados`. `navigator.portableweb` itself may be
 missing in other viewers, so always use `?.`.
 
+**Cameras: list them and let the user pick.** A computer often has more
+than one camera (built-in, external, a phone used as a camera, virtual
+cameras from video apps), and the default one may give no picture at all.
+A camera pweb must not rely on the default:
+
+1. Ask for any camera first (`getUserMedia({ video: true })`); device
+   names are hidden until access is allowed.
+2. Then list them with `navigator.mediaDevices.enumerateDevices()`
+   (`kind === "videoinput"`), show a picker, and open the chosen one with
+   `{ video: { deviceId: { exact: id } } }`. On phones, offer front/back
+   with `facingMode` as well.
+3. If no frames arrive within a couple of seconds (`video.videoWidth` is
+   still 0), say so and try the next camera.
+4. Remember the choice (a `storage.retained` key such as `ui.cameraId`)
+   and fall back to the picker when that camera is gone.
+5. Stop the tracks (`track.stop()`) when the camera screen closes or the
+   page is hidden.
+
+```js
+async function openCamera(video, preferredId) {
+  let stream = await navigator.mediaDevices.getUserMedia({ video: true });   // asks once
+  const cams = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+  const order = [preferredId, ...cams.map(c => c.deviceId)].filter(Boolean);
+  for (const id of [...new Set(order)]) {
+    stream.getTracks().forEach(t => t.stop());
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { deviceId: { exact: id } } }); }
+    catch { continue; }
+    video.srcObject = stream; await video.play().catch(() => {});
+    await new Promise(r => setTimeout(r, 2000));
+    if (video.videoWidth > 0) return { stream, id, cams };   // got a picture
+  }
+  throw new Error("No camera gave a picture");
+}
+```
+
 **Always show a visible message** when a capability or request fails
 ("Location is off for this file — you can type a place instead"). The
 viewer asks only once, when the file opens. After a "Don't allow", nothing
@@ -632,12 +669,9 @@ an app on a TV or a command-line tool does.
   `storage.document` or `storage.retained`. Unlisted keys stay in the
   viewer on this device: never in the file, never in a copy the user
   sends, never in an export. Use a recognisable prefix (`auth.*`) and
-  exclude it from any export you write yourself. The reference viewers
-  keep these keys encrypted on disk, with a key the operating system
-  holds (Keychain, DPAPI or a Linux secret service; Android Keystore; iOS
-  Keychain). Document data is **not** encrypted — it is meant to be
-  readable by any viewer — so a token listed as document data would sit in
-  the file in plain text.
+  exclude it from any export you write yourself. Document data is **not**
+  encrypted — it is meant to be readable by any viewer — so a token
+  listed as document data would sit in the file in plain text.
 - **Be ready to sign in again.** An update of the app, or the user's
   *Clear cache*, removes the token. A copy of the file on another device
   starts signed out, while its document data (if any) comes along.
@@ -765,49 +799,38 @@ is decided by the manifest**:
 
   Only `localStorage` keys are kept for now; retained IndexedDB stores are
   read but still cleared on update. Keep large retained caches modest
-  (localStorage is small), and expect the user may clear them (the
-  viewer's Clear cache can include retained data).
-- The viewer writes document data back to the file in batches and on close,
-  replacing the whole file atomically. Your app files are copied
-  byte-for-byte; only `userdata/` changes. If the file is read-only (e.g.
-  some share targets), changes are kept in the viewer for that session.
+  (localStorage is small), and expect the user may clear them.
+- The viewer saves document data back into the file for you. Your app
+  files never change; only `userdata/` does. If the file is read-only
+  (e.g. some share targets), changes are kept in the viewer for that
+  session.
 - On load, listed keys and stores already hold the file's data **before
   your code runs** (`indexedDB.open` resolves after they are restored).
   Read them synchronously at startup as usual.
-- The user can export **App only** (clean copy), **App + my data**, or
-  **My data only** (`.pwebdata`) from the viewer. You don't build that. To
+- Viewers let the user share or export the file with or without their
+  data. You don't build that. To
   move *viewer* data between versions or devices, add your own export
   (download a JSON file) and import (`<input type="file">`).
 
-### 8.1 The Library: how viewers keep pwebs, and what an update clears
+### 8.1 What an update keeps, and what may be lost
 
-Viewers keep pwebs in a **Library**. When the user opens a `.pweb` file the
-first time, the viewer adds it under a **name the user picks** ("Japan
-trip"; your `title` is the suggestion), and from then on opens its own
-copy. Users can also send a Library item to a nearby device over
-Bluetooth; it arrives the same way, named by the receiver. Each Library item has its own
-viewer storage, permission answers and cookies — two items of the same app
-(Japan trip, Italy trip) share nothing, and a copy the user adds again
-starts with a clean cache (not signed in).
+A viewer may keep more than one copy of your pweb, and may offer the user
+a newer version of it as an **update** (same `id`, higher `version`;
+never a downgrade). What you can rely on:
 
-The viewer also remembers which app each item is: your manifest `id`, its
-`version`, and the **app hash** (SHA-256 over everything in the bundle
-except `userdata/`). When the user opens a file again:
-
-- **same `id` and app hash** — "You already have this as ‘Japan trip’"
-  (open it, or add another copy);
-- **same `id`, newer `version`** — offered as an **update** for the older
-  copies;
-- **same `id`, older `version`** — only added as a new copy; viewers never
-  downgrade.
-
-**An update always clears the app's data on the device** (sign-ins
-included). Someone can send a file that only *claims* to be your app, so
-on update the viewer keeps the item's **content** (document data, in the
-file) and its permission answers, and **clears everything else in viewer
-storage** — sign-ins, tokens, caches, progress — except keys that **both**
-the installed and the new version list in `storage.retained`. Anything the new version asks for that the old
-one didn't is asked when it opens.
+- **An update keeps the user's content** — the document data in the file.
+- **An update clears the rest of viewer storage** — sign-ins, tokens,
+  caches, progress — **except keys that both the old and the new version
+  list in `storage.retained`**. Someone can send a file that only
+  *claims* to be your app; that's why only keys both versions declare are
+  kept, and why the default is to clear. Anything the new version
+  declares that the old one didn't is asked again.
+- **Separate copies share nothing.** Two copies of your app that the user
+  keeps separately (a "Japan trip" and an "Italy trip" journal) have their
+  own viewer storage and permission answers; a fresh copy starts empty
+  (not signed in).
+- **A run may keep nothing.** A viewer may run a pweb without keeping it:
+  viewer storage starts empty and may not be kept. The pweb isn't told.
 
 **What this means for you:**
 
@@ -825,15 +848,6 @@ one didn't is asked when it opens.
 5. Keep `id` unique and stable, and bump `version` for every release
    (§11.2): that's how viewers recognise an update. A different `id` is a different
    app.
-
-**A run may keep nothing.** A viewer may let a user open a pweb
-*temporarily* (without adding it to their Library; the reference viewers
-have this switched off for now): it starts with the file's document
-data and empty viewer storage, permissions are asked for that run, and
-nothing is kept when it closes unless the user chooses to keep their
-changes (then the document data, as the file would have it). The pweb
-isn't told. So never rely on viewer storage being there next time, and
-never treat an empty store as an error — the same rules as above.
 
 **Per-document state must be document data.** Anything that belongs to
 one document (drafts, per-trip settings, the current page of a book) must
@@ -888,10 +902,10 @@ function migrate(data) {
 (`entry.*`, `doc.*`), keep everything else under another prefix (`ui.*`,
 `auth.*`), and list only the document prefixes.
 
-**Example: one app, two documents.** Add `trip-journal.pweb` to the
-Library twice, as “Japan trip” and “Italy trip”. Each carries its own
-entries (document data) and has its own viewer storage; sharing “Japan
-trip” sends its entries, never its settings or sign-ins.
+**Example: one app, two documents.** Two copies of `trip-journal.pweb`,
+“Japan trip” and “Italy trip”, each carry their own entries (document
+data) and have their own viewer storage; sharing “Japan trip” sends its
+entries, never its settings or sign-ins.
 
 ---
 
@@ -913,8 +927,8 @@ trip” sends its entries, never its settings or sign-ins.
 - **A full-screen game: put `touch-action: none` on the whole game screen,
   not just the canvas.** If buttons over the canvas still allow pinch-zoom,
   a pinch that starts on one zooms the page, and the person can't pinch
-  back out because the canvas takes every touch — they're stuck zoomed in
-  (seen on iPad, 2026-11-28). Keep menus and text screens zoomable, and
+  back out because the canvas takes every touch — they're stuck zoomed
+  in. Keep menus and text screens zoomable, and
   scrollable: a landscape phone is only about 360 px tall, so don't put
   `overflow: hidden` on `html`/`body` for every screen — only on the game
   screen.
@@ -944,9 +958,8 @@ trip” sends its entries, never its settings or sign-ins.
 - When the user leaves the bundle, the viewer **pauses `<audio>/<video>`
   and suspends AudioContexts**, and resumes them on return. Also listen for
   `visibilitychange` and pause your own timers and game loops.
-- On phones, `fetch` and XHR are routed through the viewer's native
-  networking. Behaviour matches desktop: same permissions and site lists.
-  Response streaming may arrive in one piece.
+- Network behaviour on phones matches desktop: same permissions and site
+  lists. Response streaming may arrive in one piece.
 - iOS: a file opened in place from the Files app saves back to itself. A
   file received by AirDrop or Mail is the app's own copy; edits stay in it,
   and the user re-shares it.
@@ -1004,8 +1017,7 @@ computers can mix (Android, iPhone, Mac, Windows). Declare it:
   saying anything. For two different pwebs, pick a reverse-domain name you
   own and use it on both sides (`"com.acme.shopdisplay"`); another pweb can
   also join your default service by naming your `id`. A service isn't a
-  secret or a lock: anyone can name it, and the advertisement (a hash, not
-  the name) can be seen by scanners nearby.
+  secret or a lock: anyone can name it.
 - **Who is on the other side.** Before anything else flows, each side
   learns the other's pweb — its manifest `id`, `version` and `title`:
   `e.peer.app` on the host's `peerrequest` (before you accept) and
@@ -1021,9 +1033,7 @@ computers can mix (Android, iPhone, Mac, Windows). Declare it:
   Accept/Reject and ask the person to check it matches the other screen —
   that comparison is the only protection against someone in the middle,
   and in a pweb it is your page that draws it. Nothing else flows until
-  the host accepts. Everything after the handshake is end-to-end encrypted
-  (ECDH P-256 + AES-GCM); the handshake commits to each side's key before
-  the other's is known, so the code can't be forced to match.
+  the host accepts. Everything after that is encrypted end to end.
 - **Limits:**
   - up to **7 peers** per host;
   - messages must be **JSON-compatible** values, **≤ 60 KB** after
@@ -1216,7 +1226,7 @@ or `storage.retained` as appropriate (§8.1) before shipping.
 **Date the version.** `created` is when *this version* was made, not when
 the app was first made: set it to the current time (ISO 8601, UTC, e.g.
 `"2026-11-28T13:40:00Z"`) every time you raise `version`. Viewers show it
-with the version, and a restored Library is ordered by it.
+with the version.
 
 `pweb.py bump <folder> patch|minor|major` edits the version for you and
 sets `created` to now.
@@ -1271,11 +1281,7 @@ python3 pweb.py bump my-app/ minor                        # 1.2.0 -> 1.3.0
 warns about remote scripts, `eval`, iframes, service workers, a missing
 512 px icon, undeclared capabilities and risky storage patterns.
 
-**B. The viewer app** (desktop, developer mode): **Developer ▸ Pack**
-(a form for every manifest field, including your own fields), **Validate**,
-and **Unpack** on any Library item.
-
-**C. Shell (`zip`)**, when nothing else is available:
+**B. Shell (`zip`)**, when nothing else is available:
 
 ```sh
 cd my-app/                                  # the folder that holds manifest.json

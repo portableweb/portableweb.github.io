@@ -55,8 +55,8 @@
       "termCode": "application/vnd.portableweb+zip"
     },
     "citation": [
-      { "@type": "CreativeWork", "name": "draft-selvaraj-portableweb-format-02", "url": "https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/" },
-      { "@type": "CreativeWork", "name": "Portable Web Content Format (PortableWeb): Container and Manifest Specification — Zenodo record", "url": "https://zenodo.org/records/20618881" }
+      { "@type": "CreativeWork", "name": "draft-selvaraj-portableweb-format", "url": "https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/" },
+      { "@type": "CreativeWork", "name": "Portable Web Content Format (PortableWeb): Container and Manifest for Portable Web Application Documents, version 0.2 (draft) — Zenodo", "url": "https://doi.org/10.5281/zenodo.25111986", "identifier": "10.5281/zenodo.25111986" }
     ]
   }
   </script>
@@ -342,22 +342,18 @@
     <p class="eyebrow">Specification &middot; format version 0.2</p>
     <h1>The PortableWeb format specification.</h1>
     <p class="page-lede">
-      The container format, manifest schema, user data inside the file, identity and library
-      rules, permissions, and security considerations for <code>.pweb</code> bundles &mdash;
-      portable web application documents. This page is a readable summary; the normative text
+      The container format, manifest schema, user data inside the file, permissions and page
+      APIs of <code>.pweb</code> bundles &mdash; portable web application documents: everything
+      needed to make one. This page is a readable summary; the normative text
       is linked below.
     </p>
   </div>
 
   <div role="note" style="margin:0 0 2rem; padding:0.9rem 1.1rem; background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; font-size:0.92rem; color:var(--ink-soft);">
-    <strong>Normative text.</strong> Format version <strong>0.2</strong> (draft) is defined by
-    <a href="/spec/CONTAINER.md">CONTAINER.md</a> and <a href="/spec/MANIFEST.md">MANIFEST.md</a>,
-    published as the IETF Internet-Draft
-    <a href="https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/">draft-selvaraj-portableweb-format</a>
-    (revision -02). For AI tools and developers making bundles:
-    <a href="/authoring.md">the authoring guide</a>. Where this page and those documents
-    disagree, they are authoritative. The maintained text is the Markdown on this site:
-    <a href="/spec/CONTAINER.md">CONTAINER.md</a> and <a href="/spec/MANIFEST.md">MANIFEST.md</a>.
+    <strong>Normative text.</strong> This page summarizes
+    <a href="/spec/CONTAINER.md">CONTAINER.md</a> and <a href="/spec/MANIFEST.md">MANIFEST.md</a>
+    (format version 0.2, draft); where they differ, those documents are authoritative. Making a
+    bundle with an AI tool? Start with <a href="/authoring-essentials.md">the essentials</a>.
   </div>
 
   <div class="spec-layout">
@@ -367,13 +363,14 @@
         <li><a href="#overview">Overview</a></li>
         <li><a href="#design-goals">Design goals</a></li>
         <li><a href="#terminology">Terminology</a></li>
-        <li><a href="#lifecycle">Lifecycles</a></li>
-        <li><a href="#identity">Identity &amp; libraries</a></li>
+        <li><a href="#lifecycle">Copies</a></li>
+        <li><a href="#identity">Identity &amp; updates</a></li>
         <li><a href="#container">Container format</a></li>
         <li><a href="#userdata">User data in the file</a></li>
         <li><a href="#manifest">Manifest schema</a></li>
         <li><a href="#storage">Storage declaration</a></li>
         <li><a href="#permissions-table">Permissions</a></li>
+        <li><a href="#page-apis">Page APIs</a></li>
         <li><a href="#interop">Interoperability</a></li>
         <li><a href="#security">Security considerations</a></li>
         <li><a href="#iana">IANA considerations</a></li>
@@ -393,15 +390,12 @@
           <strong>portable web application document</strong>: at once an application, which a
           viewer runs in a sandbox, and a document, which its user keeps, copies, shares and
           archives like any file, and which can carry the data its user created inside it.
-          It opens in a compatible viewer on any platform, entirely offline, without a web
+          It opens in a PortableWeb viewer on any platform, entirely offline, without a web
           server and without a server-hosted web origin.
         </p>
         <p>
-          This version defines the container format, the manifest schema, and the storage of
-          user data within a bundle, at format version 0.2. Companion specifications for the
-          runtime sandbox, signing, and the interface and protocol for communication between
-          bundles on nearby devices (which the reference viewers already implement) are
-          forthcoming.
+          This version defines the container format, the manifest schema, the storage of user
+          data within a bundle and the page APIs, at format version 0.2. Signing is forthcoming.
         </p>
         <p>
           The format is <strong>content-model agnostic</strong>: a game, a journal, a lesson, a
@@ -421,12 +415,12 @@
         <span class="sec-num">§1.1</span>
         <h2>Design goals</h2>
         <ul>
-          <li>Open in any compatible viewer on any platform, entirely offline.</li>
+          <li>Run on any platform, entirely offline, from one file.</li>
           <li>Behave like a document: saved, copied, renamed, shared and archived as a file.</li>
           <li>Carry the user's own data inside the file, while secrets and caches stay on the device.</li>
-          <li>Let a viewer keep bundles in a library of user-named instances and update them without losing the user's data &mdash; with no installation into a host platform.</li>
+          <li>Let a newer version replace the application without losing the user's data.</li>
           <li>Declare capabilities upfront; deny everything else by default.</li>
-          <li>Run standard HTML, CSS and JavaScript across independent viewers, with no vendor lock-in.</li>
+          <li>Be built with standard HTML, CSS and JavaScript: anyone can make a bundle, by hand or with an AI tool.</li>
           <li>Offer a stable, versioned format with an archival promise from v1.0.</li>
         </ul>
       </section>
@@ -445,7 +439,7 @@
           <dt>Bundle</dt>
           <dd>A single <code>.pweb</code> file conforming to this specification.</dd>
           <dt>Viewer</dt>
-          <dd>Software that opens, renders and sandboxes a bundle.</dd>
+          <dd>The app that opens and runs bundles.</dd>
           <dt>Manifest</dt>
           <dd>The <code>manifest.json</code> file at the root of a bundle.</dd>
           <dt>Application region / user-data region</dt>
@@ -458,43 +452,23 @@
           <dd>The manifest <code>id</code>: which package this is, and its update lineage. A claim, not proof of authorship.</dd>
           <dt>Application digest</dt>
           <dd>A SHA-256 digest over the application region; equal digests mean the same application.</dd>
-          <dt>Runtime instance, library</dt>
-          <dd>One association between a viewer and a bundle, under a viewer-assigned opaque identifier / the collection of instances a viewer keeps for its user.</dd>
         </dl>
       </section>
 
       <section class="spec-section" id="lifecycle">
         <span class="sec-num">§3</span>
-        <h2>Lifecycles</h2>
-        <p>
-          A viewer either runs the file the user opened (<strong>portable lifecycle</strong>) or
-          keeps its own copy as an instance in a <strong>library</strong> (library lifecycle). In
-          both, the bundle remains a portable document and nothing is installed into the host
-          platform.
-        </p>
-        <h3>3.1 &middot; Portable lifecycle (always)</h3>
+        <h2>Copies</h2>
         <ul>
-          <li>Installation into the host platform or a store <strong>MUST NOT</strong> be a precondition for opening. A viewer MAY ask the user to add the bundle to its library first, as one explicit step, and MAY offer a run without adding; such a run keeps nothing beyond the file.</li>
+          <li>A bundle is opened directly as a file; nothing has to be installed.</li>
           <li>Copying the file gives an independent, fully usable copy, carrying its own copy of the user's data.</li>
-          <li>Permission grants and viewer storage <strong>MUST NOT</strong> silently transfer to a copy: a copy imported into a viewer is a new instance.</li>
-          <li>No background execution, startup execution or push delivery; no Service Workers in the baseline profile.</li>
-          <li>The user can dispose of everything: deleting the file and the viewer-held state removes the content and its data.</li>
+          <li>Sign-ins, settings and caches (viewer storage) stay on the device: never in the file, never in a copy.</li>
+          <li>A bundle runs while it is open: no background execution, no startup execution, no push, no Service Workers.</li>
         </ul>
-        <h3>3.2 &middot; Library lifecycle</h3>
-        <ul>
-          <li>Adding to a library is an explicit user action, never triggered by a manifest.</li>
-          <li>The viewer runs its own copy; the file the user opened stays an independent copy.</li>
-          <li>Each instance has an opaque, stable identity, distinct from the package identifier and from the user's name for it, keying its origin, grants, viewer storage and credentials.</li>
-          <li>Instances can be updated by explicit user action, keeping the user's data (§4.3).</li>
-          <li>Credentials and retained storage live only in the viewer, never in the file or in copies.</li>
-        </ul>
-        <h3>3.3 &middot; Host integration (reserved)</h3>
-        <p>Background tasks, execution at startup, push delivery and OS registration are reserved for a companion specification: explicit user action only, library instances only, never inherited by copies.</p>
       </section>
 
       <section class="spec-section" id="identity">
         <span class="sec-num">§4</span>
-        <h2>Identity &amp; libraries</h2>
+        <h2>Identity &amp; updates</h2>
         <h3>4.1 &middot; Application digest</h3>
         <p>
           SHA-256 over every non-folder entry of the application region (excluding
@@ -504,18 +478,11 @@
           Saving user data never changes it; any change to the application does. It identifies
           content, not its author.
         </p>
-        <h3>4.2 &middot; Instances and libraries</h3>
+        <h3>4.2 &middot; Updates</h3>
         <ul>
-          <li>Identity <strong>MUST NOT</strong> come from the file name or path, and security state <strong>MUST NOT</strong> be keyed on the manifest <code>id</code> alone.</li>
-          <li>Each kept copy has an opaque identifier that keys its origin, grants, viewer storage and credentials. A user-chosen name is only a label.</li>
-          <li>An opened file is matched by <code>id</code>, digest and version: same digest &rarr; open the existing instance or add a new one (a viewer MAY also offer to put the file's user data into one chosen instance, with undo); same <code>id</code>, newer version &rarr; offer an update; never a downgrade.</li>
-          <li>A viewer <strong>MUST NOT</strong> attach an instance's state to a file without explicit user action, and never writes to the file the user opened.</li>
-        </ul>
-        <h3>4.3 &middot; Updating an instance</h3>
-        <ul>
-          <li>Only on explicit user action. The application region is replaced; the instance keeps its own user data (or, if the user chooses for one instance, takes the incoming file's; never merged).</li>
-          <li>Viewer storage, cookies, caches and credentials <strong>MUST</strong> be cleared, except keys <strong>both</strong> versions declare as retained &mdash; so an impostor "update" can never read the real app's secrets.</li>
-          <li>Grants for unchanged declarations MAY be kept; anything new or wider is asked again. A viewer MAY keep the previous version for undo until the updated instance is first opened.</li>
+          <li>A newer <code>version</code> with the same <code>id</code> is an update. It keeps the user's document data.</li>
+          <li>All other viewer storage is cleared, except keys <strong>both</strong> versions declare as retained &mdash; so an impostor "update" can never read the real app's secrets.</li>
+          <li>Permissions the new version adds are asked for again.</li>
         </ul>
       </section>
 
@@ -525,17 +492,17 @@
         <h3>5.1 &middot; Identification</h3>
         <p>
           Extension <code>.pweb</code>, media type <code>application/vnd.portableweb+zip</code>, ZIP
-          magic bytes <code>50 4B 03 04</code>. These are candidate-identification hints only; a
-          viewer <strong>MUST</strong> validate the archive before executing anything.
+          magic bytes <code>50 4B 03 04</code>. These identify a candidate; the archive is
+          validated before anything runs.
         </p>
         <h3>5.2 &middot; Outer container</h3>
         <ul>
           <li>A valid ZIP archive; ISO/IEC 21320-1 profile recommended. Not encrypted, not split. STORED or DEFLATE only. Names use <code>/</code> and UTF-8.</li>
-          <li>Viewers <strong>MUST</strong> read ZIP64; writers use it only where a value does not fit, and classic fields must agree with it.</li>
+          <li>ZIP64 only where a value does not fit; classic fields must agree with it.</li>
           <li>Bytes no central-directory record refers to are allowed (superseded saves); readers use only the located central directory.</li>
         </ul>
         <h3>5.3 &middot; Validation rules</h3>
-        <p>A viewer <strong>MUST</strong> reject an archive that has:</p>
+        <p>An archive is invalid if it has:</p>
         <ul>
           <li>absolute paths, drive letters, backslashes, or <code>.</code> / <code>..</code> components (raw or percent-encoded);</li>
           <li>symbolic links or entries resolving outside the package;</li>
@@ -544,10 +511,9 @@
           <li>local headers that disagree with the central directory, overlapping entries, or content that does not match its size and CRC-32.</li>
         </ul>
         <p>
-          Viewers <strong>MUST</strong> enforce limits on sizes, entry count, path length and depth,
-          and compression ratio. The reference viewer's: at most 20,000 entries; 512 MiB per entry
-          and 2 GiB in total; 1,024 bytes per name, 255 per segment, 32 segments deep; no entry over
-          1 MiB that expands more than 200&times;.
+          Keep bundles within these limits so they open everywhere: at most 20,000 entries; 512 MiB
+          per entry and 2 GiB in total; 1,024 bytes per name, 255 per segment, 32 segments deep; no
+          entry over 1 MiB that expands more than 200&times;.
         </p>
         <h3>5.4 &middot; The mimetype entry</h3>
         <p>
@@ -566,14 +532,7 @@
 ├── manifest.json      (required)
 ├── index.html         (required entry file)
 ├── assets/  scripts/  styles/  media/  data/
-└── userdata/          (reserved: the user's data, written only by viewers)</pre>
-        <h3>5.6 &middot; Processing model</h3>
-        <p>
-          Identify &rarr; validate the ZIP and limits &rarr; validate <code>mimetype</code> &rarr;
-          parse the manifest &rarr; resolve lifecycle and instance &rarr; evaluate capabilities
-          &rarr; establish the sandbox &rarr; mount resources &rarr; initialise storage &rarr; load
-          the entry. Each step starts only after the previous one succeeds.
-        </p>
+└── userdata/          (reserved: the user's data)</pre>
       </section>
 
       <section class="spec-section" id="userdata">
@@ -581,10 +540,10 @@
         <h2>User data in the file</h2>
         <p>
           The application region is immutable while a bundle runs. The user-data region holds the
-          document data of bundles that declare it; viewers write it on the user's behalf, never
-          serve it to content as resources, and never create it for a bundle that declares no
-          document data. Signatures cover the application region only, so saving never breaks
-          them.
+          document data of bundles that declare it; bundle content reaches it only through
+          <code>localStorage</code> and IndexedDB, never as files. A bundle that declares no
+          document data has no user-data region. Signatures cover the application region only, so
+          saving never breaks them.
         </p>
         <h3>6.1 &middot; Layout</h3>
         <div class="table-wrap">
@@ -596,12 +555,11 @@
             </tbody>
           </table>
         </div>
-        <h3>6.2 &middot; Saving changes</h3>
+        <h3>6.2 &middot; Saved changes in the file</h3>
         <ul>
-          <li><strong>Full rewrite:</strong> the application region copied byte for byte, a new user-data region, then an atomic replace.</li>
+          <li><strong>Full rewrite:</strong> the application region copied byte for byte, then a new user-data region.</li>
           <li><strong>Append commit:</strong> only changed entries, then a new central directory and end record carrying <code>pweb-commit:1 seq=&lt;n&gt; cd-crc32=&lt;hex&gt;</code>. The application region is never moved; ordinary ZIP tools still read the file.</li>
-          <li><strong>Recovery:</strong> after an interrupted save, the viewer's own copy falls back to the last valid commit. A file received from elsewhere that would need it is refused, so one file can never be two different bundles.</li>
-          <li><strong>Compaction:</strong> required when data is deleted and when the bundle closes; a file leaves the viewer only after a full rewrite, carrying no superseded or deleted data.</li>
+          <li>A file that is shared has been fully rewritten, so it carries no superseded or deleted data.</li>
         </ul>
       </section>
 
@@ -628,7 +586,7 @@
             <tbody>
               <tr><td class="f-name">description</td><td class="f-type">string</td><td class="f-desc">Recommended. Short description, at most 1000 characters.</td></tr>
               <tr><td class="f-name">author</td><td class="f-type">object</td><td class="f-desc">Recommended. <code>name</code>, optional <code>email</code> and <code>url</code>.</td></tr>
-              <tr><td class="f-name">created</td><td class="f-type">string</td><td class="f-desc">Recommended. When <strong>this version</strong> was made (ISO 8601); a new version gets a new date. Viewers may order bundles by it.</td></tr>
+              <tr><td class="f-name">created</td><td class="f-type">string</td><td class="f-desc">Recommended. When <strong>this version</strong> was made (ISO 8601); a new version gets a new date. </td></tr>
               <tr><td class="f-name">icons</td><td class="f-type">array</td><td class="f-desc">Recommended. Web App Manifest icon objects (<code>src</code>, <code>sizes</code>, <code>type</code>, <code>purpose</code>); package-relative only; SVG without script or external references.</td></tr>
               <tr><td class="f-name">storage</td><td class="f-type">object | string</td><td class="f-desc">Storage declaration (<a href="#storage">§8</a>).</td></tr>
               <tr><td class="f-name">permissions</td><td class="f-type">object</td><td class="f-desc">Declared capabilities (<a href="#permissions-table">§9</a>).</td></tr>
@@ -641,10 +599,9 @@
         <h3>7.3 &middot; Custom fields</h3>
         <p>
           Authors and tools MAY add data under a top-level reverse-domain key they control (e.g.
-          <code>"org.example": {&hellip;}</code>). Viewers ignore keys they don't control; a viewer
-          MAY act on its own key for its own behaviour but <strong>MUST NOT</strong> use any custom
-          field to grant a capability, skip a permission request, relax the sandbox or trust the
-          bundle. Tools preserve custom fields; they <strong>MUST NOT</strong> carry secrets.
+          <code>"org.example": {&hellip;}</code>). Custom fields never grant a capability or make a
+          bundle trusted, tools preserve them, and they <strong>MUST NOT</strong> carry secrets: anyone
+          holding the file can read them.
         </p>
         <h3>7.4 &middot; Example</h3>
         <pre class="code">{
@@ -680,7 +637,6 @@
           <li><strong>Document data</strong> is restored from <code>userdata/</code> before content runs and saved back to it. Nothing unlisted is ever written to the file.</li>
           <li><strong>Retained</strong> keys stay in viewer storage and survive an update only if both versions declare them: for settings, progress, public caches.</li>
           <li>A bare <code>"*"</code> is ignored. Credentials and tokens <strong>MUST NOT</strong> be declared as document data or retained.</li>
-          <li>A viewer that cannot write the file still opens the bundle, keeps document data for the session and offers an export.</li>
         </ul>
       </section>
 
@@ -690,20 +646,20 @@
         <p>
           Declared upfront, never requested at runtime; anything undeclared is denied. A
           declaration is the bundle's maximum request &mdash; an input to viewer and user policy,
-          never a grant. Viewers show declared permissions when the bundle is first opened.
+          never a grant. The user sees what a bundle declares and decides.
         </p>
         <div class="table-wrap">
           <table class="field-table">
             <thead><tr><th>Permission</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
             <tbody>
-              <tr><td class="f-name">internet</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">Network access (any method, bodies, WebSockets). An optional <code>origins</code> list limits it to those sites, enforced by every means the viewer controls. Archival bundles should keep it off.</td></tr>
+              <tr><td class="f-name">internet</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">Network access (any method, bodies, WebSockets). An optional <code>origins</code> list limits it to those sites. Archival bundles should keep it off.</td></tr>
               <tr><td class="f-name">camera</td><td class="f-type">boolean | string</td><td class="f-default">false</td><td class="f-desc"><code>getUserMedia</code> video. A string is the justification shown to the user.</td></tr>
               <tr><td class="f-name">microphone</td><td class="f-type">boolean | string</td><td class="f-default">false</td><td class="f-desc"><code>getUserMedia</code> audio.</td></tr>
               <tr><td class="f-name">geolocation</td><td class="f-type">boolean | string</td><td class="f-default">false</td><td class="f-desc">The Geolocation API.</td></tr>
               <tr><td class="f-name">clipboard_read</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">Read the clipboard programmatically. Pasting by a user action never needs it.</td></tr>
               <tr><td class="f-name">clipboard_write</td><td class="f-type">boolean</td><td class="f-default">&mdash;</td><td class="f-desc">Accepted, no effect: writing after a user activation is available to every bundle.</td></tr>
               <tr><td class="f-name">notifications</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">System notifications while the bundle is open, never after it closes; the bundle is identified.</td></tr>
-              <tr><td class="f-name">nearby</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">Messages with bundles on nearby devices over Bluetooth, no internet. Bundles naming the same service meet; each learns the other's <code>id</code>, <code>version</code>, <code>title</code> and decides whom to accept. Implemented in the reference viewers; interface in the <a href="/authoring.md">authoring guide</a>.</td></tr>
+              <tr><td class="f-name">nearby</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">Messages with bundles on nearby devices, no internet (&sect;9.1).</td></tr>
               <tr><td class="f-name">fullscreen</td><td class="f-type">boolean</td><td class="f-default">true</td><td class="f-desc">The Fullscreen API.</td></tr>
               <tr><td class="f-name">(deprecated)</td><td class="f-type">&mdash;</td><td class="f-default">&mdash;</td><td class="f-desc"><code>internet.read</code>, <code>internet.write</code>, <code>network</code> (merged into <code>internet</code>) and <code>storage</code> (replaced by the storage declaration): still accepted.</td></tr>
             </tbody>
@@ -711,46 +667,87 @@
         </div>
         <p>
           Every declaration is optional by default: if denied or unsupported, the bundle still
-          opens and the API fails as on the Web. The object form adds <code>required</code> and
-          <code>justification</code>; a required capability that is unavailable makes the viewer
-          refuse or clearly warn. There is deliberately no read-only network permission: any
-          request can carry data in its URL &mdash; what protects users is which sites. Viewers
-          <strong>MUST NOT</strong> send audio to a remote speech service outside declared
-          <code>internet</code> access.
+          opens and the API fails as on the Web, so handle the failure. The object form adds
+          <code>required</code> (the user is told the bundle needs it) and
+          <code>justification</code> (shown to the user). There is deliberately no read-only
+          network permission: any request can carry data in its URL &mdash; what protects users is
+          which sites.
         </p>
+      </section>
+
+      <section class="spec-section" id="page-apis">
+        <span class="sec-num">§9.1</span>
+        <h2>Page APIs</h2>
+        <p>
+          Bundles use standard web APIs. PortableWeb adds one object,
+          <code>navigator.portableweb</code>, for what the web platform has no API for. The full
+          interface, with examples and limits, is in the
+          <a href="/authoring.md">authoring guide</a> (§10, Appendix C for a fake to test in a
+          browser); a companion specification will make it normative.
+        </p>
+        <h3>9.1.1 &middot; <code>navigator.portableweb.app</code></h3>
+        <p>Always present: the bundle's own manifest <code>id</code>, <code>version</code> and <code>title</code>.</p>
+        <h3>9.1.2 &middot; <code>navigator.portableweb.viewer</code></h3>
+        <p>What this viewer on this device can provide: <code>name</code>, <code>version</code>, <code>platform</code> (<code>macos</code>, <code>windows</code>, <code>linux</code>, <code>android</code>, <code>ios</code>, <code>ipados</code>), <code>formats</code> and <code>capabilities</code> &mdash; so a bundle can tell &ldquo;this device can't&rdquo; from &ldquo;the user said no&rdquo;. It never says what the user allowed.</p>
+        <h3>9.1.3 &middot; <code>navigator.portableweb.nearby</code></h3>
+        <p>
+          Present when the <code>nearby</code> permission is declared and granted. Bundles on
+          nearby devices exchange messages offline, with no internet: one device hosts, others
+          discover and connect, and the host relays. Every option below is optional.
+        </p>
+        <pre class="code">navigator.portableweb.nearby
+  host({ name, maxPeers, service, remember, acceptKnown })
+                         → NearbySession
+  discover({ timeoutMs, service })  → [{ id, name, paired }]
+  connect(hostId, { name, remember }) → NearbyConnection
+  paired()  → [{ id, name, app, added, lastSeen }]
+  forget(id)
+
+NearbySession (host)
+  peers, send(peerId, data), broadcast(data), close()
+  events: peerrequest { peer, code, accept(), reject() },
+          peerconnected, peerdisconnected, message, close
+
+NearbyConnection (joiner)
+  code, hostName, hostApp, paired, accepted,
+  send(data), close()
+  events: accepted, rejected, message, close</pre>
+        <ul>
+          <li><strong>Services.</strong> A host offers a service (default: its own <code>id</code>); any bundle naming the same service finds it. Each side learns the other's declared <code>id</code>, <code>version</code> and <code>title</code> before accepting &mdash; a claim, not proof.</li>
+          <li><strong>Pairing code.</strong> Both screens show the same 6-digit code (<code>peerrequest.code</code>, <code>conn.code</code>); the host's page shows it next to Accept / Reject. Nothing flows until the host accepts; messages are encrypted end to end.</li>
+          <li><strong>Remembered pairing</strong> (<code>remember</code>, <code>acceptKnown</code>) is kept by the viewer for that copy, never in the file.</li>
+          <li><strong>Limits.</strong> Up to 7 peers per host; JSON-compatible messages of at most 60&nbsp;KB; at most 50 messages per second per link.</li>
+        </ul>
       </section>
 
       <section class="spec-section" id="interop">
         <span class="sec-num">§10</span>
         <h2>Interoperability considerations</h2>
         <p>
-          Viewers must interpret manifests, resolve case-sensitive package-relative paths, and
-          enforce package boundaries consistently, using UTF-8 throughout. Rendering of optional
-          web features, codecs and device APIs varies between engines; authors should use widely
-          supported standards and declare what they need. Viewers ignore unknown manifest fields,
-          and repackaging tools preserve them. A bundle should work from its own resources alone
-          unless network access is declared and allowed.
+          Use UTF-8 throughout and case-sensitive, package-relative paths. Rendering of optional
+          web features, codecs and device APIs varies between engines: use widely supported
+          standards and declare what you need. Unknown manifest fields are ignored, and repackaging
+          tools preserve them. A bundle should work from its own resources alone unless network
+          access is declared and allowed.
         </p>
       </section>
 
       <section class="spec-section" id="security">
         <span class="sec-num">§11</span>
         <h2>Security considerations</h2>
-        <div class="callout">
-          Bundles contain active content and are <strong>untrusted by default</strong>. Viewers run
-          them in a sandbox with no ambient access to the host, local files, device APIs,
-          credentials or other bundles except as declared and allowed.
-        </div>
-        <h3>11.1 &middot; Sandbox and permissions</h3>
-        <p>Storage and execution isolated per instance; network mediated; no access to the viewer's privileged interface; no escape by navigation, pop-ups or downloads; no Service Workers. Deny by default; a <code>required</code> marking changes what the user is told, never what is granted.</p>
-        <h3>11.2 &middot; Identity, credentials and copies</h3>
-        <p>Security state is never keyed on the manifest <code>id</code> alone, so copies and impostors share nothing. Credentials and tokens never go in the file, including its user data; they live in protected viewer storage for the instance and are cleared on an unverified update.</p>
-        <h3>11.3 &middot; Integrity and signing</h3>
-        <p>The format itself provides no confidentiality or authentication; use transport security, OS protections or signing. Signing (a companion specification) covers the application region only.</p>
-        <h3>11.4 &middot; ZIP safety</h3>
-        <p>The validation rules are mandatory: decompression bombs, path traversal, links, normalisation-equivalent names, header mismatches, overlaps, CRC failures and files that different readers would read differently are all refused; limits are enforced and nothing is extracted outside viewer-controlled storage.</p>
-        <h3>11.5 &middot; User data in shared files</h3>
-        <p>A bundle with document data carries it when shared. Sharing should ask whether to include or strip it, a stripped copy should be easy to make, and a file is compacted before it leaves the viewer.</p>
+        <p>
+          Bundles contain active content and are treated as untrusted. They run in a sandbox with
+          no access to the device, its files, other bundles or the network except what they declare
+          and the user allows.
+        </p>
+        <h3>11.1 &middot; Credentials stay out of the file</h3>
+        <p>Tokens, passwords and API keys never go in the file, including its user data: a copy would carry them. Keep them in unlisted viewer storage; an update clears them.</p>
+        <h3>11.2 &middot; Integrity and signing</h3>
+        <p>The format itself provides no confidentiality or authentication; use transport security or signing. Signing (forthcoming) covers the application region only.</p>
+        <h3>11.3 &middot; ZIP safety</h3>
+        <p>Archives breaking the validation rules (&sect;5.3) are refused: path traversal, links, normalisation-equivalent names, header mismatches, overlaps, CRC failures, decompression bombs, and files that different readers would read differently.</p>
+        <h3>11.4 &middot; User data in shared files</h3>
+        <p>A bundle with document data carries it when shared; a copy without the <code>userdata/</code> region is the application alone.</p>
       </section>
 
       <section class="spec-section" id="iana">
@@ -808,18 +805,18 @@
         <span class="sec-num">Status</span>
         <h2>Status &amp; versioning</h2>
         <p>
-          This is <strong>format version 0.2</strong>, a draft. It is published as the IETF
-          Internet-Draft <code>draft-selvaraj-portableweb-format</code> (revision -02), an
-          individual submission, and developed in the
+          This is <strong>format version 0.2</strong>, a draft, developed in the
           <a href="https://www.w3.org/community/portableweb/">W3C Portable Web Content Format
-          Community Group</a>, open to anyone. Viewers supporting 0.2 should also accept 0.1
-          bundles.
+          Community Group</a>, open to anyone. The IETF Internet-Draft
+          <code>draft-selvaraj-portableweb-format</code>, an individual submission, currently
+          describes version 0.1; version 0.2 will follow in a later revision. Bundles declaring
+          0.1 remain valid.
         </p>
         <p>
           Before v1.0, revisions may make breaking corrections, each listed in the changelogs of
           <a href="/spec/CONTAINER.md">CONTAINER.md</a> and <a href="/spec/MANIFEST.md">MANIFEST.md</a>.
           From v1.0 the format is append-only: a bundle declaring <code>"1.0"</code> stays
-          openable by any viewer that claims v1.0 support. That is the archival promise.
+          openable for good. That is the archival promise.
         </p>
         <p>
           To open bundles, see <a href="/viewers/">viewers</a>.
@@ -831,7 +828,7 @@
 
   <div class="bottom-links">
     <a class="btn" href="https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/">Read the IETF draft</a>
-    <a class="btn" href="https://zenodo.org/records/20618881">View on Zenodo (DOI)</a>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.25111986">Archived on Zenodo (DOI)</a>
     <a class="btn" href="/spec/CONTAINER.md">Container (Markdown)</a>
     <a class="btn" href="/spec/MANIFEST.md">Manifest (Markdown)</a>
   </div>
@@ -844,7 +841,7 @@
     <a href="/contributions/">Contributions</a> &middot;
     <a href="https://www.w3.org/community/portableweb/">W3C CG</a> &middot;
     Spec <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a> &middot;
-    Code <a href="https://opensource.org/licenses/MIT">MIT</a>
+    Tools <a href="https://opensource.org/licenses/MIT">MIT</a>
   </footer>
 
 </div>

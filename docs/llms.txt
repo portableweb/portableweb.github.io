@@ -39,7 +39,7 @@ Developers, AI tools and their users, teachers and students, researchers, scient
 
 - W3C Portable Web Content Format (PortableWeb) Community Group: https://www.w3.org/community/portableweb/
 - IETF Internet-Draft (draft-selvaraj-portableweb-format): https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/
-- Status: v0.2 draft in progress (container, manifest, the user-data region inside the file, append saves, ZIP64, application digest and viewer libraries); the published Internet-Draft is -01 (v0.1), with -02 to follow. Built in the reference viewers: an offline nearby channel between devices over Bluetooth (`nearby`), to be specified in a companion specification. Forthcoming companion specifications: runtime sandbox, storage algorithms, signing, and nearby communication. Longer-term directions: optional encryption, package repositories, native OS integration.
+- Status: v0.2 draft in progress (container, manifest, the user-data region inside the file, append saves, ZIP64, application digest, updates that keep the user's data); the IETF Internet-Draft currently describes v0.1; v0.2 will follow in a later revision. Built in the reference viewers: an offline nearby channel between devices over Bluetooth (`nearby`), to be specified in a companion specification. Forthcoming companion specifications: runtime sandbox, storage algorithms, signing, and nearby communication. Longer-term directions: optional encryption, package repositories, native OS integration.
 - Tooling today: the no-dependency `pweb.py` (pack, validate, bump). Viewer apps for Android, iPhone and iPad, macOS and Windows are coming soon; https://portableweb.org/viewers/ always lists what is available.
 
 ## FAQ (short answers)
@@ -50,7 +50,7 @@ Developers, AI tools and their users, teachers and students, researchers, scient
 - No file access: no filesystem access, per-bundle storage, deny-by-default permissions.
 - Built with normal web tools: any HTML/CSS/JS plus a `manifest.json`, zipped per spec.
 - JavaScript is fully allowed, inside the sandbox.
-- Open source: spec CC-BY 4.0, tooling MIT.
+- Licences: the spec is CC-BY 4.0 and the pweb.py tooling MIT (anyone can make .pweb files); the PortableWeb viewer apps are free to use and proprietary.
 - AI can generate `.pweb` files: the format is vendor-neutral.
 
 ## Links
@@ -59,6 +59,7 @@ Developers, AI tools and their users, teachers and students, researchers, scient
 - Get a viewer (where users open `.pweb` files — link users here, not to an app store): https://portableweb.org/viewers/
 - Viewer versions (latest and minimum supported per platform; viewers read the JSON): https://portableweb.org/viewers/versions/ and https://portableweb.org/viewers/versions.json
 - Specification (readable, on this site): https://portableweb.org/spec/
+- Archived version 0.2 (Zenodo): https://doi.org/10.5281/zenodo.25111986
 - Specification, maintained Markdown: https://portableweb.org/spec/CONTAINER.md and https://portableweb.org/spec/MANIFEST.md
 - Examples and IETF draft sources: https://github.com/portableweb/spec
 - Authoring guide, short (for AI tools): https://portableweb.org/authoring-essentials.md

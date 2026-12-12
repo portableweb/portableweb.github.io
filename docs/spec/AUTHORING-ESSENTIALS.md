@@ -86,7 +86,7 @@ leading `/`, no backslashes.
 | `title` | 1–200 characters; suggested as the name when the user adds it to their library. |
 | `entry` | The HTML file, relative, ending in `.html`. |
 | `created` | When **this version** was made (ISO 8601). Set it to now whenever you raise `version`. |
-| `icons` | A **512×512 PNG, full bleed**: the colour reaches every edge; no rounded corners, frame, shadow or transparent margin (viewers round it themselves). |
+| `icons` | A **512×512 PNG, full bleed**: the colour reaches every edge; no rounded corners, frame, shadow or transparent margin (viewers round it themselves). Finder, Explorer and Files show only a PNG or JPEG: an SVG-only bundle gets the viewer's generic icon there. |
 | `viewport` | Optional hints: `preferred_width`/`height`, `min_width`/`height` (100–10000), `orientation` (`"portrait"`, `"landscape"`, `"any"`). Set `min_width` only if the layout truly can't go narrower. |
 
 Your own data goes under a reverse-domain key you control
@@ -125,7 +125,7 @@ fails as on the web — handle it** and keep working.
 | Key | Unlocks |
 |---|---|
 | `internet` | Network access. Prefer a site list: `{ "justification": "…", "origins": ["api.example.com"] }`. Default: no internet. |
-| `camera`, `microphone` | `getUserMedia` |
+| `camera`, `microphone` | `getUserMedia`. For a camera, list the cameras (`enumerateDevices()` after access is allowed), let the user pick, and try the next if one gives no picture: the default camera may show nothing. |
 | `geolocation` | `navigator.geolocation` |
 | `nearby` | Messages with pwebs on nearby devices over Bluetooth (below) |
 | `notifications` | Notifications **while the pweb is open** |
