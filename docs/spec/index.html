@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>try{var t=localStorage.getItem("pweb-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Specification — PortableWeb</title>
   <meta name="description" content="The PortableWeb (.pweb) format specification: container format, manifest schema, permissions model, interoperability, and security considerations. Defined in IETF Internet-Draft draft-selvaraj-portableweb-format.">
   <link rel="canonical" href="https://portableweb.org/spec/">
   <meta name="author" content="PortableWeb">
-  <meta name="theme-color" content="#0b0b15">
+  <meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="keywords" content="PortableWeb specification, .pweb format, manifest.json schema, application/vnd.portableweb+zip, IETF Internet-Draft, draft-selvaraj-portableweb-format, container format, security considerations">
 
@@ -53,7 +55,7 @@
       "termCode": "application/vnd.portableweb+zip"
     },
     "citation": [
-      { "@type": "CreativeWork", "name": "draft-selvaraj-portableweb-format-01", "url": "https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/" },
+      { "@type": "CreativeWork", "name": "draft-selvaraj-portableweb-format-02", "url": "https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/" },
       { "@type": "CreativeWork", "name": "Portable Web Content Format (PortableWeb): Container and Manifest Specification — Zenodo record", "url": "https://zenodo.org/records/20618881" }
     ]
   }
@@ -314,41 +316,48 @@
       *, *::before, *::after { transition: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js" defer></script>
 </head>
 <body>
 <div class="wrap">
 
   <header class="site">
     <a class="site-home" href="/">
-      <svg class="site-glyph" viewBox="0 0 36 36" aria-hidden="true"><rect x="9" y="6.5" width="18" height="5" rx="2.5" fill="currentColor" opacity="0.32"></rect><rect x="7" y="11" width="22" height="6" rx="3" fill="currentColor" opacity="0.6"></rect><rect x="5" y="16.5" width="26" height="13.5" rx="4" fill="currentColor"></rect></svg>
+      <img class="site-glyph" src="/icons/logo.svg" width="28" height="28" alt="">
       <span class="site-word">PortableWeb</span>
     </a>
     <span class="sep">/</span>
     <span>Specification</span>
     <div class="hdr-spacer"></div>
     <nav class="hdr-links">
-      <a href="/app/">App</a>
+      <a href="/viewers/">Viewers</a>
       <a href="/contributions/">Contributions</a>
-      <a href="https://github.com/portableweb/spec">GitHub</a>
+      <a href="https://github.com/portableweb">GitHub</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme">System</button>
     </nav>
   </header>
 
   <div class="page-header">
-    <p class="eyebrow">Specification</p>
+    <p class="eyebrow">Specification &middot; format version 0.2</p>
     <h1>The PortableWeb format specification.</h1>
     <p class="page-lede">
-      The container format, manifest schema, permissions model, interoperability rules, and
-      security considerations for <code>.pweb</code> bundles. This page is a readable companion
-      to the normative text, not the normative text itself.
+      The container format, manifest schema, user data inside the file, identity and library
+      rules, permissions, and security considerations for <code>.pweb</code> bundles &mdash;
+      portable web application documents. This page is a readable summary; the normative text
+      is linked below.
     </p>
   </div>
 
   <div role="note" style="margin:0 0 2rem; padding:0.9rem 1.1rem; background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; font-size:0.92rem; color:var(--ink-soft);">
-    <strong>Snapshot notice.</strong> This page reflects spec <strong>v0.1</strong>
-    (draft-selvaraj-portableweb-format-01, 2026-06-10) and is pending regeneration for v0.2.
-    The living source of truth for all normative PortableWeb text is
-    <a href="https://github.com/portableweb/spec">github.com/portableweb/spec</a>; where this
-    page and that repository disagree, the repository is authoritative.
+    <strong>Normative text.</strong> Format version <strong>0.2</strong> (draft) is defined by
+    <a href="/spec/CONTAINER.md">CONTAINER.md</a> and <a href="/spec/MANIFEST.md">MANIFEST.md</a>,
+    published as the IETF Internet-Draft
+    <a href="https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/">draft-selvaraj-portableweb-format</a>
+    (revision -02). For AI tools and developers making bundles:
+    <a href="/authoring.md">the authoring guide</a>. Where this page and those documents
+    disagree, they are authoritative. The maintained text is the Markdown on this site:
+    <a href="/spec/CONTAINER.md">CONTAINER.md</a> and <a href="/spec/MANIFEST.md">MANIFEST.md</a>.
   </div>
 
   <div class="spec-layout">
@@ -358,8 +367,13 @@
         <li><a href="#overview">Overview</a></li>
         <li><a href="#design-goals">Design goals</a></li>
         <li><a href="#terminology">Terminology</a></li>
+        <li><a href="#lifecycle">Lifecycles</a></li>
+        <li><a href="#identity">Identity &amp; libraries</a></li>
         <li><a href="#container">Container format</a></li>
+        <li><a href="#userdata">User data in the file</a></li>
         <li><a href="#manifest">Manifest schema</a></li>
+        <li><a href="#storage">Storage declaration</a></li>
+        <li><a href="#permissions-table">Permissions</a></li>
         <li><a href="#interop">Interoperability</a></li>
         <li><a href="#security">Security considerations</a></li>
         <li><a href="#iana">IANA considerations</a></li>
@@ -370,525 +384,445 @@
 
     <div class="content">
 
-      <!-- 1. Overview -->
       <section class="spec-section" id="overview">
         <span class="sec-num">§1</span>
         <h2>Overview</h2>
         <p>
-          PortableWeb defines a file format for packaging interactive web content &mdash;
-          HTML, CSS, JavaScript, and associated media &mdash; into a single self-contained,
-          portable bundle. A PortableWeb bundle (<code>.pweb</code> file) can be saved, shared,
-          and rendered by a compatible viewer on any platform, entirely offline, without a web
-          server, without association with a Web origin, and without being confined to a web
-          browser.
+          PortableWeb packages interactive web content &mdash; HTML, CSS, JavaScript and media
+          &mdash; into a single self-contained file. A <code>.pweb</code> bundle is a
+          <strong>portable web application document</strong>: at once an application, which a
+          viewer runs in a sandbox, and a document, which its user keeps, copies, shares and
+          archives like any file, and which can carry the data its user created inside it.
+          It opens in a compatible viewer on any platform, entirely offline, without a web
+          server and without a server-hosted web origin.
         </p>
         <p>
-          This document defines the container format and manifest schema for PortableWeb
-          bundles at spec version 0.1. Companion specifications covering the runtime sandbox,
-          storage model, cryptographic signing, and inter-bundle communication are forthcoming
-          and out of scope here.
+          This version defines the container format, the manifest schema, and the storage of
+          user data within a bundle, at format version 0.2. Companion specifications for the
+          runtime sandbox, signing, and the interface and protocol for communication between
+          bundles on nearby devices (which the reference viewers already implement) are
+          forthcoming.
         </p>
         <p>
-          The format is <strong>content-model agnostic</strong>: a bundle may contain a book, a
-          game, an interactive presentation, an educational simulation, a 3D experience, a
-          scientific model, a collaborative application, or any other interactive content built
-          on web technologies. The format imposes no constraints on the content model.
+          The format is <strong>content-model agnostic</strong>: a game, a journal, a lesson, a
+          presentation, a field tool, a report or a simulation are all bundles.
         </p>
-
         <div class="facts-strip">
           <div class="fact"><div class="fact-label">File extension</div><div class="fact-value">.pweb</div></div>
           <div class="fact"><div class="fact-label">Media type</div><div class="fact-value">application/vnd.portableweb+zip</div></div>
-          <div class="fact"><div class="fact-label">Magic bytes</div><div class="fact-value">50 4B 03 04</div></div>
-          <div class="fact"><div class="fact-label">Container</div><div class="fact-value">ZIP (ISO/IEC 21320&#8209;1)</div></div>
+          <div class="fact"><div class="fact-label">Format version</div><div class="fact-value">0.2 (draft)</div></div>
+          <div class="fact"><div class="fact-label">Container</div><div class="fact-value">ZIP (ISO/IEC 21320&#8209;1), ZIP64 read</div></div>
           <div class="fact"><div class="fact-label">Manifest</div><div class="fact-value">manifest.json (UTF-8)</div></div>
           <div class="fact"><div class="fact-label">Spec license</div><div class="fact-value">CC-BY 4.0</div></div>
         </div>
       </section>
 
-      <!-- 1.1 Design goals -->
       <section class="spec-section" id="design-goals">
         <span class="sec-num">§1.1</span>
         <h2>Design goals</h2>
-        <p>The PortableWeb format is designed to:</p>
         <ul>
-          <li>Be openable by any compatible viewer on any platform, entirely offline.</li>
-          <li>Behave like a document: saveable, copyable, shareable, and archivable.</li>
-          <li>Support any interactive content built on standard web technologies.</li>
-          <li>Operate without a Web origin and without being confined to a web browser.</li>
-          <li>Declare capabilities and permissions upfront in a structured manifest.</li>
-          <li>Provide a stable, versioned format with long-term backwards compatibility.</li>
-          <li>Be identifiable without unpacking, via magic bytes and a <code>mimetype</code> entry.</li>
-          <li>Remain simple enough that a conforming implementation can be built quickly.</li>
+          <li>Open in any compatible viewer on any platform, entirely offline.</li>
+          <li>Behave like a document: saved, copied, renamed, shared and archived as a file.</li>
+          <li>Carry the user's own data inside the file, while secrets and caches stay on the device.</li>
+          <li>Let a viewer keep bundles in a library of user-named instances and update them without losing the user's data &mdash; with no installation into a host platform.</li>
+          <li>Declare capabilities upfront; deny everything else by default.</li>
+          <li>Run standard HTML, CSS and JavaScript across independent viewers, with no vendor lock-in.</li>
+          <li>Offer a stable, versioned format with an archival promise from v1.0.</li>
         </ul>
       </section>
 
-      <!-- 2. Terminology -->
       <section class="spec-section" id="terminology">
         <span class="sec-num">§2</span>
         <h2>Terminology</h2>
         <p>
-          The key words <strong>MUST</strong>, <strong>MUST NOT</strong>, <strong>REQUIRED</strong>,
-          <strong>SHALL</strong>, <strong>SHALL NOT</strong>, <strong>SHOULD</strong>,
-          <strong>SHOULD NOT</strong>, <strong>RECOMMENDED</strong>, <strong>NOT RECOMMENDED</strong>,
-          <strong>MAY</strong>, and <strong>OPTIONAL</strong> in this document are to be interpreted
-          as described in BCP&nbsp;14 (RFC&nbsp;2119, RFC&nbsp;8174) when, and only when, they
-          appear in all capitals.
+          The key words <strong>MUST</strong>, <strong>MUST NOT</strong>, <strong>SHOULD</strong>,
+          <strong>SHOULD NOT</strong> and <strong>MAY</strong> are to be interpreted as described in
+          BCP&nbsp;14 (RFC&nbsp;2119, RFC&nbsp;8174) when, and only when, they appear in all capitals.
         </p>
         <dl class="deflist">
-          <dt>PortableWeb</dt>
-          <dd>Short form of &ldquo;Portable Web Content Format,&rdquo; the file format defined by this specification.</dd>
+          <dt>Portable Web Application Document</dt>
+          <dd>A single file that is both an application, whose web resources a viewer runs, and a document, kept and shared as a file and able to carry its user's data. Every bundle is one. (Term coined by Omprakash Selvaraj, 2026.)</dd>
           <dt>Bundle</dt>
           <dd>A single <code>.pweb</code> file conforming to this specification.</dd>
           <dt>Viewer</dt>
-          <dd>Software that opens, renders, and sandboxes a bundle.</dd>
+          <dd>Software that opens, renders and sandboxes a bundle.</dd>
           <dt>Manifest</dt>
-          <dd>The <code>manifest.json</code> file at the root of a bundle archive.</dd>
-          <dt>Entry file</dt>
-          <dd>The HTML file the viewer loads first, declared in the manifest's <code>entry</code> field.</dd>
-          <dt>Package boundary</dt>
-          <dd>The set of files contained within a bundle. Resources outside this boundary are external resources.</dd>
+          <dd>The <code>manifest.json</code> file at the root of a bundle.</dd>
+          <dt>Application region / user-data region</dt>
+          <dd>Every entry except those under <code>userdata/</code> (the immutable application) / the entries under <code>userdata/</code> (the user's data).</dd>
+          <dt>Document data</dt>
+          <dd>State the manifest declares to be the user's content; saved in the user-data region and travels with the file.</dd>
+          <dt>Viewer storage / retained storage</dt>
+          <dd>Everything else a bundle stores, kept by the viewer on the device and never in the file / the part of it a manifest marks as safe to keep across updates.</dd>
+          <dt>Package identifier</dt>
+          <dd>The manifest <code>id</code>: which package this is, and its update lineage. A claim, not proof of authorship.</dd>
+          <dt>Application digest</dt>
+          <dd>A SHA-256 digest over the application region; equal digests mean the same application.</dd>
+          <dt>Runtime instance, library</dt>
+          <dd>One association between a viewer and a bundle, under a viewer-assigned opaque identifier / the collection of instances a viewer keeps for its user.</dd>
         </dl>
       </section>
 
-      <!-- 3. Container format -->
-      <section class="spec-section" id="container">
+      <section class="spec-section" id="lifecycle">
         <span class="sec-num">§3</span>
+        <h2>Lifecycles</h2>
+        <p>
+          A viewer either runs the file the user opened (<strong>portable lifecycle</strong>) or
+          keeps its own copy as an instance in a <strong>library</strong> (library lifecycle). In
+          both, the bundle remains a portable document and nothing is installed into the host
+          platform.
+        </p>
+        <h3>3.1 &middot; Portable lifecycle (always)</h3>
+        <ul>
+          <li>Installation into the host platform or a store <strong>MUST NOT</strong> be a precondition for opening. A viewer MAY ask the user to add the bundle to its library first, as one explicit step, and MAY offer a run without adding; such a run keeps nothing beyond the file.</li>
+          <li>Copying the file gives an independent, fully usable copy, carrying its own copy of the user's data.</li>
+          <li>Permission grants and viewer storage <strong>MUST NOT</strong> silently transfer to a copy: a copy imported into a viewer is a new instance.</li>
+          <li>No background execution, startup execution or push delivery; no Service Workers in the baseline profile.</li>
+          <li>The user can dispose of everything: deleting the file and the viewer-held state removes the content and its data.</li>
+        </ul>
+        <h3>3.2 &middot; Library lifecycle</h3>
+        <ul>
+          <li>Adding to a library is an explicit user action, never triggered by a manifest.</li>
+          <li>The viewer runs its own copy; the file the user opened stays an independent copy.</li>
+          <li>Each instance has an opaque, stable identity, distinct from the package identifier and from the user's name for it, keying its origin, grants, viewer storage and credentials.</li>
+          <li>Instances can be updated by explicit user action, keeping the user's data (§4.3).</li>
+          <li>Credentials and retained storage live only in the viewer, never in the file or in copies.</li>
+        </ul>
+        <h3>3.3 &middot; Host integration (reserved)</h3>
+        <p>Background tasks, execution at startup, push delivery and OS registration are reserved for a companion specification: explicit user action only, library instances only, never inherited by copies.</p>
+      </section>
+
+      <section class="spec-section" id="identity">
+        <span class="sec-num">§4</span>
+        <h2>Identity &amp; libraries</h2>
+        <h3>4.1 &middot; Application digest</h3>
+        <p>
+          SHA-256 over every non-folder entry of the application region (excluding
+          <code>userdata/</code>, and a signature region once signing reserves one). Entry names
+          are NFC-normalised, UTF-8 encoded and sorted as bytes; for each entry the name length
+          (64-bit big-endian), the name, the data length and the uncompressed data are hashed.
+          Saving user data never changes it; any change to the application does. It identifies
+          content, not its author.
+        </p>
+        <h3>4.2 &middot; Instances and libraries</h3>
+        <ul>
+          <li>Identity <strong>MUST NOT</strong> come from the file name or path, and security state <strong>MUST NOT</strong> be keyed on the manifest <code>id</code> alone.</li>
+          <li>Each kept copy has an opaque identifier that keys its origin, grants, viewer storage and credentials. A user-chosen name is only a label.</li>
+          <li>An opened file is matched by <code>id</code>, digest and version: same digest &rarr; open the existing instance or add a new one (a viewer MAY also offer to put the file's user data into one chosen instance, with undo); same <code>id</code>, newer version &rarr; offer an update; never a downgrade.</li>
+          <li>A viewer <strong>MUST NOT</strong> attach an instance's state to a file without explicit user action, and never writes to the file the user opened.</li>
+        </ul>
+        <h3>4.3 &middot; Updating an instance</h3>
+        <ul>
+          <li>Only on explicit user action. The application region is replaced; the instance keeps its own user data (or, if the user chooses for one instance, takes the incoming file's; never merged).</li>
+          <li>Viewer storage, cookies, caches and credentials <strong>MUST</strong> be cleared, except keys <strong>both</strong> versions declare as retained &mdash; so an impostor "update" can never read the real app's secrets.</li>
+          <li>Grants for unchanged declarations MAY be kept; anything new or wider is asked again. A viewer MAY keep the previous version for undo until the updated instance is first opened.</li>
+        </ul>
+      </section>
+
+      <section class="spec-section" id="container">
+        <span class="sec-num">§5</span>
         <h2>Container format</h2>
-
-        <h3>3.1 &middot; File extension &amp; media type</h3>
-        <p>A PortableWeb bundle uses the following identifiers:</p>
+        <h3>5.1 &middot; Identification</h3>
+        <p>
+          Extension <code>.pweb</code>, media type <code>application/vnd.portableweb+zip</code>, ZIP
+          magic bytes <code>50 4B 03 04</code>. These are candidate-identification hints only; a
+          viewer <strong>MUST</strong> validate the archive before executing anything.
+        </p>
+        <h3>5.2 &middot; Outer container</h3>
         <ul>
-          <li><strong>File extension:</strong> <code>.pweb</code></li>
-          <li><strong>Media type:</strong> <code>application/vnd.portableweb+zip</code></li>
-          <li><strong>Magic bytes:</strong> <code>50 4B 03 04</code> (<code>PK\003\004</code>) &mdash; the standard ZIP local file header signature.</li>
+          <li>A valid ZIP archive; ISO/IEC 21320-1 profile recommended. Not encrypted, not split. STORED or DEFLATE only. Names use <code>/</code> and UTF-8.</li>
+          <li>Viewers <strong>MUST</strong> read ZIP64; writers use it only where a value does not fit, and classic fields must agree with it.</li>
+          <li>Bytes no central-directory record refers to are allowed (superseded saves); readers use only the located central directory.</li>
+        </ul>
+        <h3>5.3 &middot; Validation rules</h3>
+        <p>A viewer <strong>MUST</strong> reject an archive that has:</p>
+        <ul>
+          <li>absolute paths, drive letters, backslashes, or <code>.</code> / <code>..</code> components (raw or percent-encoded);</li>
+          <li>symbolic links or entries resolving outside the package;</li>
+          <li>duplicate names, or names equal after NFC normalisation;</li>
+          <li>encrypted entries, invalid UTF-8 names, or non-ASCII names without the UTF-8 flag;</li>
+          <li>local headers that disagree with the central directory, overlapping entries, or content that does not match its size and CRC-32.</li>
         </ul>
         <p>
-          A viewer <strong>MUST</strong> accept files with the <code>.pweb</code> extension or the
-          <code>application/vnd.portableweb+zip</code> media type, and <strong>SHOULD</strong> also
-          identify bundles by inspecting the <code>mimetype</code> entry described below.
+          Viewers <strong>MUST</strong> enforce limits on sizes, entry count, path length and depth,
+          and compression ratio. The reference viewer's: at most 20,000 entries; 512 MiB per entry
+          and 2 GiB in total; 1,024 bytes per name, 255 per segment, 32 segments deep; no entry over
+          1 MiB that expands more than 200&times;.
         </p>
-
-        <h3>3.2 &middot; Outer container</h3>
+        <h3>5.4 &middot; The mimetype entry</h3>
         <p>
-          A bundle <strong>MUST</strong> be a valid ZIP archive. The ISO/IEC 21320-1 Document
-          Container File profile is RECOMMENDED. Specifically: the archive <strong>MUST NOT</strong>
-          be encrypted or split across multiple files; file and directory names <strong>MUST</strong>
-          use forward slashes as path separators, encoded in UTF-8; and the archive
-          <strong>SHOULD NOT</strong> contain absolute paths or <code>..</code> path components.
+          The first entry, named <code>mimetype</code>, STORED, with no extra field, containing
+          exactly <code>application/vnd.portableweb+zip</code> (no newline) &mdash; so tools can
+          identify a bundle from its first bytes, as with EPUB.
         </p>
-
-        <h3>3.3 &middot; The mimetype entry</h3>
-        <p>A bundle <strong>MUST</strong> contain a file named <code>mimetype</code> at the archive root with these properties:</p>
-        <ul>
-          <li><strong>Contents:</strong> the ASCII string <code>application/vnd.portableweb+zip</code>, with no trailing newline or whitespace.</li>
-          <li><strong>Position:</strong> the first entry in the ZIP archive.</li>
-          <li><strong>Compression:</strong> STORED (method 0, uncompressed).</li>
-          <li><strong>No extra fields</strong> in the local file header.</li>
-        </ul>
+        <h3>5.5 &middot; manifest.json, the entry file and layout</h3>
         <p>
-          This convention, borrowed from EPUB, lets a tool identify a PortableWeb bundle by
-          reading the first ~80 bytes of the file without unpacking the archive.
+          <code>manifest.json</code> at the root (UTF-8 JSON, no BOM), and the HTML entry file it
+          names. Reserved root paths: <code>mimetype</code>, <code>manifest.json</code>,
+          <code>META-INF/</code>, <code>userdata/</code>, <code>.well-known/</code>.
         </p>
-
-        <h3>3.4 &ndash; 3.5 &middot; manifest.json and the entry file</h3>
+        <pre class="code">example.pweb (zip)
+├── mimetype           (required, first, uncompressed)
+├── manifest.json      (required)
+├── index.html         (required entry file)
+├── assets/  scripts/  styles/  media/  data/
+└── userdata/          (reserved: the user's data, written only by viewers)</pre>
+        <h3>5.6 &middot; Processing model</h3>
         <p>
-          A bundle <strong>MUST</strong> contain a <code>manifest.json</code> file at the archive
-          root, encoded as UTF-8 JSON without a byte order mark, declaring at minimum the spec
-          version, a unique bundle identifier, the bundle version, a title, the entry file path,
-          and any declared permissions (schema in <a href="#manifest">§4</a>).
-        </p>
-        <p>
-          A bundle <strong>MUST</strong> contain the file referenced by the manifest's
-          <code>entry</code> field. The entry file <strong>MUST</strong> have a <code>.html</code>
-          or <code>.htm</code> extension and <strong>MUST</strong> be valid HTML5. It is loaded by
-          the viewer in a sandboxed context; all other files in the bundle are addressable from it
-          using relative paths.
-        </p>
-
-        <h3>3.6 &middot; Recommended file layout</h3>
-        <p>The following layout is RECOMMENDED but not required &mdash; bundles MAY use any layout consistent with this section.</p>
-        <div class="anatomy" role="figure" aria-label="Recommended file layout inside a .pweb bundle">
-          <div class="anatomy-row header"><span class="filename">Path</span><span class="desc">Role</span></div>
-          <div class="anatomy-row"><span class="filename">mimetype <span class="req">&middot; required</span></span><span class="desc">First entry, uncompressed.</span></div>
-          <div class="anatomy-row"><span class="filename">manifest.json <span class="req">&middot; required</span></span><span class="desc">At archive root.</span></div>
-          <div class="anatomy-row"><span class="filename">index.html <span class="req">&middot; required</span></span><span class="desc">Entry file (or as declared in <code>entry</code>).</span></div>
-          <div class="anatomy-row"><span class="filename">assets/</span><span class="desc">Recommended: images, fonts, icons.</span></div>
-          <div class="anatomy-row"><span class="filename">scripts/</span><span class="desc">Recommended: JavaScript files.</span></div>
-          <div class="anatomy-row"><span class="filename">styles/</span><span class="desc">Recommended: CSS files.</span></div>
-          <div class="anatomy-row"><span class="filename">media/</span><span class="desc">Recommended: audio and video.</span></div>
-          <div class="anatomy-row"><span class="filename">data/</span><span class="desc">Recommended: JSON and static data.</span></div>
-        </div>
-
-        <h3>3.7 &middot; Reserved paths</h3>
-        <p>
-          The following paths at the archive root are reserved. Bundles <strong>SHOULD NOT</strong>
-          create files at these paths unless following an explicit PortableWeb sub-specification:
-          <code>mimetype</code>, <code>manifest.json</code>, <code>META-INF/</code> (reserved for
-          signature manifests and integrity data), and <code>.well-known/</code> (reserved for
-          future use).
-        </p>
-
-        <h3>3.8 &middot; Bundle identification</h3>
-        <p>
-          A viewer <strong>SHOULD</strong> identify a file as a PortableWeb bundle if the file
-          extension is <code>.pweb</code>, the declared media type is
-          <code>application/vnd.portableweb+zip</code>, or the first ZIP entry is a STORED file
-          named <code>mimetype</code> containing exactly that string. A viewer
-          <strong>SHOULD</strong> reject any file claiming to be a PortableWeb bundle that fails
-          to validate against this section.
-        </p>
-
-        <h3>3.9 &middot; Versioning</h3>
-        <p>
-          The container format is versioned independently from companion specifications; this
-          document describes container version 0.1. Future container versions
-          <strong>MUST</strong> remain backwards compatible &mdash; a bundle declaring
-          <code>spec_version: "1.0"</code> in its manifest <strong>MUST</strong> remain openable
-          by any future viewer that claims support for v1.0 bundles. New features are added in
-          new spec versions; existing features are not removed. This guarantee is the foundation
-          of the PortableWeb archival promise.
+          Identify &rarr; validate the ZIP and limits &rarr; validate <code>mimetype</code> &rarr;
+          parse the manifest &rarr; resolve lifecycle and instance &rarr; evaluate capabilities
+          &rarr; establish the sandbox &rarr; mount resources &rarr; initialise storage &rarr; load
+          the entry. Each step starts only after the previous one succeeds.
         </p>
       </section>
 
-      <!-- 4. Manifest schema -->
-      <section class="spec-section" id="manifest">
-        <span class="sec-num">§4</span>
-        <h2>Manifest schema</h2>
+      <section class="spec-section" id="userdata">
+        <span class="sec-num">§6</span>
+        <h2>User data in the file</h2>
         <p>
-          Every bundle contains a <code>manifest.json</code> at its archive root: structured
-          metadata that identifies the bundle, declares its entry point, specifies requested
-          permissions, and carries rights and authorship information. It <strong>MUST</strong>
-          be a valid JSON object, UTF-8 encoded, without a byte order mark.
+          The application region is immutable while a bundle runs. The user-data region holds the
+          document data of bundles that declare it; viewers write it on the user's behalf, never
+          serve it to content as resources, and never create it for a bundle that declares no
+          document data. Signatures cover the application region only, so saving never breaks
+          them.
         </p>
+        <h3>6.1 &middot; Layout</h3>
+        <div class="table-wrap">
+          <table class="field-table">
+            <thead><tr><th>Entry</th><th>Content</th></tr></thead>
+            <tbody>
+              <tr><td class="f-name">userdata/store.json</td><td class="f-desc">The store document: <code>format_version</code>, <code>bundle_id</code>, <code>updated</code>, <code>local_storage</code> (declared keys and values) and <code>indexeddb</code> (schemas and records of declared stores). Also the data-only export format, <code>.pwebdata</code>.</td></tr>
+              <tr><td class="f-name">userdata/blobs/&lt;sha256&gt;</td><td class="f-desc">One entry per binary value (Blob, File, ArrayBuffer, typed array), named by the SHA-256 of its bytes; identical values stored once.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>6.2 &middot; Saving changes</h3>
+        <ul>
+          <li><strong>Full rewrite:</strong> the application region copied byte for byte, a new user-data region, then an atomic replace.</li>
+          <li><strong>Append commit:</strong> only changed entries, then a new central directory and end record carrying <code>pweb-commit:1 seq=&lt;n&gt; cd-crc32=&lt;hex&gt;</code>. The application region is never moved; ordinary ZIP tools still read the file.</li>
+          <li><strong>Recovery:</strong> after an interrupted save, the viewer's own copy falls back to the last valid commit. A file received from elsewhere that would need it is refused, so one file can never be two different bundles.</li>
+          <li><strong>Compaction:</strong> required when data is deleted and when the bundle closes; a file leaves the viewer only after a full rewrite, carrying no superseded or deleted data.</li>
+        </ul>
+      </section>
 
-        <h3>4.3 &middot; Required fields</h3>
+      <section class="spec-section" id="manifest">
+        <span class="sec-num">§7</span>
+        <h2>Manifest schema</h2>
+        <h3>7.1 &middot; Required fields</h3>
         <div class="table-wrap">
           <table class="field-table">
             <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
             <tbody>
-              <tr><td class="f-name">spec_version</td><td class="f-type">string</td><td class="f-desc">The container spec version this bundle targets. Format <code>"MAJOR.MINOR"</code>. For v0.1 bundles, <strong>MUST</strong> be <code>"0.1"</code>.</td></tr>
-              <tr><td class="f-name">id</td><td class="f-type">string</td><td class="f-desc">A globally unique identifier in reverse-domain notation (e.g. <code>"org.example.my-bundle"</code>). Lowercase alphanumeric, dots, and hyphens only.</td></tr>
-              <tr><td class="f-name">version</td><td class="f-type">string</td><td class="f-desc">The bundle's own version, following Semantic Versioning 2.0 (e.g. <code>"1.0.0"</code>).</td></tr>
-              <tr><td class="f-name">title</td><td class="f-type">string</td><td class="f-desc">A human-readable title. <strong>MUST NOT</strong> exceed 200 characters.</td></tr>
-              <tr><td class="f-name">entry</td><td class="f-type">string</td><td class="f-desc">Path within the bundle to the HTML entry file. <strong>MUST</strong> end in <code>.html</code> or <code>.htm</code>; <strong>MUST NOT</strong> begin with <code>/</code>.</td></tr>
+              <tr><td class="f-name">spec_version</td><td class="f-type">string</td><td class="f-desc"><code>"0.2"</code> for bundles conforming to this version.</td></tr>
+              <tr><td class="f-name">id</td><td class="f-type">string</td><td class="f-desc">Package identifier, reverse-domain, lowercase (e.g. <code>"org.example.my-bundle"</code>). Not a runtime origin, not a storage key on its own, not proof of authorship.</td></tr>
+              <tr><td class="f-name">version</td><td class="f-type">string</td><td class="f-desc">Semantic Versioning 2.0 (e.g. <code>"1.0.0"</code>).</td></tr>
+              <tr><td class="f-name">title</td><td class="f-type">string</td><td class="f-desc">Human-readable title, at most 200 characters.</td></tr>
+              <tr><td class="f-name">entry</td><td class="f-type">string</td><td class="f-desc">Path of the HTML entry file; ends in <code>.html</code> or <code>.htm</code>; no leading <code>/</code>.</td></tr>
             </tbody>
           </table>
         </div>
-
-        <h3>4.4 &middot; Recommended fields</h3>
+        <h3>7.2 &middot; Recommended and optional fields</h3>
         <div class="table-wrap">
           <table class="field-table">
             <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
             <tbody>
-              <tr><td class="f-name">description</td><td class="f-type">string</td><td class="f-desc">A short description of the bundle. Max 1000 characters.</td></tr>
-              <tr><td class="f-name">author</td><td class="f-type">object</td><td class="f-desc"><code>name</code> (required), <code>email</code> (optional), <code>url</code> (optional).</td></tr>
-              <tr><td class="f-name">created</td><td class="f-type">string</td><td class="f-desc">Creation date, ISO 8601 (e.g. <code>"2026-05-24T00:00:00Z"</code>).</td></tr>
-              <tr><td class="f-name">icon</td><td class="f-type">string</td><td class="f-desc">Path within the bundle to a square icon (SVG or PNG recommended).</td></tr>
-              <tr><td class="f-name">permissions</td><td class="f-type">object</td><td class="f-desc">Declared capabilities &mdash; see <a href="#permissions-table">the permissions table</a>. If omitted, all permissions default to their specified defaults.</td></tr>
-              <tr><td class="f-name">rights</td><td class="f-type">object</td><td class="f-desc">Copyright and license information &mdash; see below.</td></tr>
-              <tr><td class="f-name">viewport</td><td class="f-type">object</td><td class="f-desc">Hints to the viewer for initial window sizing &mdash; see below.</td></tr>
-              <tr><td class="f-name">content_type</td><td class="f-type">string</td><td class="f-desc">A hint describing the content's nature. Recommended values: <code>game</code>, <code>presentation</code>, <code>book</code>, <code>simulation</code>, <code>tool</code>, <code>report</code>, <code>visualization</code>, <code>education</code>.</td></tr>
+              <tr><td class="f-name">description</td><td class="f-type">string</td><td class="f-desc">Recommended. Short description, at most 1000 characters.</td></tr>
+              <tr><td class="f-name">author</td><td class="f-type">object</td><td class="f-desc">Recommended. <code>name</code>, optional <code>email</code> and <code>url</code>.</td></tr>
+              <tr><td class="f-name">created</td><td class="f-type">string</td><td class="f-desc">Recommended. When <strong>this version</strong> was made (ISO 8601); a new version gets a new date. Viewers may order bundles by it.</td></tr>
+              <tr><td class="f-name">icons</td><td class="f-type">array</td><td class="f-desc">Recommended. Web App Manifest icon objects (<code>src</code>, <code>sizes</code>, <code>type</code>, <code>purpose</code>); package-relative only; SVG without script or external references.</td></tr>
+              <tr><td class="f-name">storage</td><td class="f-type">object | string</td><td class="f-desc">Storage declaration (<a href="#storage">§8</a>).</td></tr>
+              <tr><td class="f-name">permissions</td><td class="f-type">object</td><td class="f-desc">Declared capabilities (<a href="#permissions-table">§9</a>).</td></tr>
+              <tr><td class="f-name">rights</td><td class="f-type">object</td><td class="f-desc"><code>copyright</code>, <code>license</code> (SPDX), <code>license_url</code>, <code>contact</code>.</td></tr>
+              <tr><td class="f-name">viewport</td><td class="f-type">object</td><td class="f-desc">Hints: <code>preferred_width</code>, <code>preferred_height</code>, <code>resizable</code>, <code>min_width</code>, <code>min_height</code> (integers 100&ndash;10000), and <code>orientation</code> (<code>"any"</code>, <code>"portrait"</code>, <code>"landscape"</code>; held on phones and tablets). Invalid values are ignored.</td></tr>
+              <tr><td class="f-name">content_type, short_name, lang, dir</td><td class="f-type">string</td><td class="f-desc">Nature of the content (<code>game</code>, <code>presentation</code>, <code>tool</code>&hellip;), a short title (&le; 30 characters), BCP 47 language, text direction.</td></tr>
             </tbody>
           </table>
         </div>
-
-        <h3 id="permissions-table">4.5 &middot; Permissions</h3>
+        <h3>7.3 &middot; Custom fields</h3>
         <p>
-          Permissions are declared upfront in the manifest and are <strong>not</strong> requested
-          at runtime. Any permission not declared is denied by default. Viewers
-          <strong>SHOULD</strong> present declared permissions to the user when a bundle is first
-          opened.
+          Authors and tools MAY add data under a top-level reverse-domain key they control (e.g.
+          <code>"org.example": {&hellip;}</code>). Viewers ignore keys they don't control; a viewer
+          MAY act on its own key for its own behaviour but <strong>MUST NOT</strong> use any custom
+          field to grant a capability, skip a permission request, relax the sandbox or trust the
+          bundle. Tools preserve custom fields; they <strong>MUST NOT</strong> carry secrets.
+        </p>
+        <h3>7.4 &middot; Example</h3>
+        <pre class="code">{
+  <span class="k">"spec_version"</span>: <span class="s">"0.2"</span>,
+  <span class="k">"id"</span>: <span class="s">"org.example.field-journal"</span>,
+  <span class="k">"version"</span>: <span class="s">"2.0.0"</span>,
+  <span class="k">"title"</span>: <span class="s">"Field Journal"</span>,
+  <span class="k">"created"</span>: <span class="s">"2026-07-24T00:00:00Z"</span>,
+  <span class="k">"entry"</span>: <span class="s">"index.html"</span>,
+  <span class="k">"icons"</span>: [{ <span class="k">"src"</span>: <span class="s">"assets/icon-512.png"</span>, <span class="k">"sizes"</span>: <span class="s">"512x512"</span>, <span class="k">"type"</span>: <span class="s">"image/png"</span> }],
+  <span class="k">"storage"</span>: {
+    <span class="k">"document"</span>: { <span class="k">"localStorage"</span>: [<span class="s">"entry.*"</span>], <span class="k">"indexedDB"</span>: [<span class="s">"journal/photos"</span>] },
+    <span class="k">"retained"</span>: { <span class="k">"localStorage"</span>: [<span class="s">"ui.*"</span>] }
+  },
+  <span class="k">"permissions"</span>: {
+    <span class="k">"camera"</span>: { <span class="k">"justification"</span>: <span class="s">"Attach photos to entries"</span> }
+  }
+}</pre>
+      </section>
+
+      <section class="spec-section" id="storage">
+        <span class="sec-num">§8</span>
+        <h2>Storage declaration</h2>
+        <p>
+          Bundles use standard <code>localStorage</code> and IndexedDB; the viewer supplies the
+          backing store. By default all state is <strong>viewer storage</strong>, on the device and
+          never in the file. <code>storage</code> is <code>"none"</code> or an object with
+          <code>document</code> and <code>retained</code>, each listing <code>localStorage</code>
+          key patterns (exact, or a prefix with one trailing <code>*</code>) and
+          <code>indexedDB</code> patterns (<code>"db/store"</code> or <code>"db/*"</code>).
+        </p>
+        <ul>
+          <li><strong>Document data</strong> is restored from <code>userdata/</code> before content runs and saved back to it. Nothing unlisted is ever written to the file.</li>
+          <li><strong>Retained</strong> keys stay in viewer storage and survive an update only if both versions declare them: for settings, progress, public caches.</li>
+          <li>A bare <code>"*"</code> is ignored. Credentials and tokens <strong>MUST NOT</strong> be declared as document data or retained.</li>
+          <li>A viewer that cannot write the file still opens the bundle, keeps document data for the session and offers an export.</li>
+        </ul>
+      </section>
+
+      <section class="spec-section" id="permissions-table">
+        <span class="sec-num">§9</span>
+        <h2>Permissions</h2>
+        <p>
+          Declared upfront, never requested at runtime; anything undeclared is denied. A
+          declaration is the bundle's maximum request &mdash; an input to viewer and user policy,
+          never a grant. Viewers show declared permissions when the bundle is first opened.
         </p>
         <div class="table-wrap">
           <table class="field-table">
             <thead><tr><th>Permission</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
             <tbody>
-              <tr><td class="f-name">network</td><td class="f-type">boolean</td><td class="f-default">false</td><td class="f-desc">Allow fetch / XMLHttpRequest to non-bundle URLs. Archival bundles SHOULD keep this false.</td></tr>
-              <tr><td class="f-name">camera</td><td class="f-type">boolean | string</td><td class="f-default">false</td><td class="f-desc">Allow <code>getUserMedia</code> video access. A string value is shown to the user as a justification.</td></tr>
-              <tr><td class="f-name">microphone</td><td class="f-type">boolean | string</td><td class="f-default">false</td><td class="f-desc">Allow <code>getUserMedia</code> audio access.</td></tr>
-              <tr><td class="f-name">geolocation</td><td class="f-type">boolean | string</td><td class="f-default">false</td><td class="f-desc">Allow the Geolocation API.</td></tr>
-              <tr><td class="f-name">clipboard_write</td><td class="f-type">boolean</td><td class="f-default">false</td><td class="f-desc">Allow programmatic writes to the system clipboard.</td></tr>
-              <tr><td class="f-name">notifications</td><td class="f-type">boolean</td><td class="f-default">false</td><td class="f-desc">Allow OS-level notifications while the bundle is open.</td></tr>
-              <tr><td class="f-name">fullscreen</td><td class="f-type">boolean</td><td class="f-default">true</td><td class="f-desc">Allow the Fullscreen API. Defaults true due to low risk.</td></tr>
-              <tr><td class="f-name">storage</td><td class="f-type">string</td><td class="f-default">"isolated"</td><td class="f-desc"><code>"none"</code> (no persistent storage) or <code>"isolated"</code> (scoped localStorage/IndexedDB, isolated per bundle).</td></tr>
-              <tr><td class="f-name">peers</td><td class="f-type">boolean</td><td class="f-default">false</td><td class="f-desc">Allow inter-bundle communication via local channels. Defined in the companion COMMS specification.</td></tr>
+              <tr><td class="f-name">internet</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">Network access (any method, bodies, WebSockets). An optional <code>origins</code> list limits it to those sites, enforced by every means the viewer controls. Archival bundles should keep it off.</td></tr>
+              <tr><td class="f-name">camera</td><td class="f-type">boolean | string</td><td class="f-default">false</td><td class="f-desc"><code>getUserMedia</code> video. A string is the justification shown to the user.</td></tr>
+              <tr><td class="f-name">microphone</td><td class="f-type">boolean | string</td><td class="f-default">false</td><td class="f-desc"><code>getUserMedia</code> audio.</td></tr>
+              <tr><td class="f-name">geolocation</td><td class="f-type">boolean | string</td><td class="f-default">false</td><td class="f-desc">The Geolocation API.</td></tr>
+              <tr><td class="f-name">clipboard_read</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">Read the clipboard programmatically. Pasting by a user action never needs it.</td></tr>
+              <tr><td class="f-name">clipboard_write</td><td class="f-type">boolean</td><td class="f-default">&mdash;</td><td class="f-desc">Accepted, no effect: writing after a user activation is available to every bundle.</td></tr>
+              <tr><td class="f-name">notifications</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">System notifications while the bundle is open, never after it closes; the bundle is identified.</td></tr>
+              <tr><td class="f-name">nearby</td><td class="f-type">bool | str | obj</td><td class="f-default">false</td><td class="f-desc">Messages with bundles on nearby devices over Bluetooth, no internet. Bundles naming the same service meet; each learns the other's <code>id</code>, <code>version</code>, <code>title</code> and decides whom to accept. Implemented in the reference viewers; interface in the <a href="/authoring.md">authoring guide</a>.</td></tr>
+              <tr><td class="f-name">fullscreen</td><td class="f-type">boolean</td><td class="f-default">true</td><td class="f-desc">The Fullscreen API.</td></tr>
+              <tr><td class="f-name">(deprecated)</td><td class="f-type">&mdash;</td><td class="f-default">&mdash;</td><td class="f-desc"><code>internet.read</code>, <code>internet.write</code>, <code>network</code> (merged into <code>internet</code>) and <code>storage</code> (replaced by the storage declaration): still accepted.</td></tr>
             </tbody>
           </table>
         </div>
         <p>
-          Future versions of this specification MAY define additional permission keys. Viewers
-          <strong>MUST</strong> ignore unknown permission keys when the bundle targets a spec
-          version the viewer supports.
-        </p>
-
-        <h3>4.6 &middot; The rights object</h3>
-        <div class="table-wrap">
-          <table class="field-table">
-            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-            <tbody>
-              <tr><td class="f-name">copyright</td><td class="f-type">string</td><td class="f-desc">Human-readable copyright notice (e.g. <code>"&copy; 2026 Jane Doe"</code>).</td></tr>
-              <tr><td class="f-name">license</td><td class="f-type">string</td><td class="f-desc">An SPDX license identifier (e.g. <code>"MIT"</code>, <code>"CC-BY-4.0"</code>, <code>"CC0-1.0"</code>, <code>"proprietary"</code>).</td></tr>
-              <tr><td class="f-name">license_url</td><td class="f-type">string</td><td class="f-desc">URL to the full license text.</td></tr>
-              <tr><td class="f-name">contact</td><td class="f-type">string</td><td class="f-desc">Contact information for licensing inquiries.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>4.7 &middot; The viewport object</h3>
-        <div class="table-wrap">
-          <table class="field-table">
-            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
-            <tbody>
-              <tr><td class="f-name">preferred_width</td><td class="f-type">integer</td><td class="f-desc">Suggested initial window width in CSS pixels.</td></tr>
-              <tr><td class="f-name">preferred_height</td><td class="f-type">integer</td><td class="f-desc">Suggested initial window height in CSS pixels.</td></tr>
-              <tr><td class="f-name">resizable</td><td class="f-type">boolean</td><td class="f-desc">Whether the viewer window should be resizable. Default: true.</td></tr>
-              <tr><td class="f-name">min_width</td><td class="f-type">integer</td><td class="f-desc">Minimum window width in CSS pixels.</td></tr>
-              <tr><td class="f-name">min_height</td><td class="f-type">integer</td><td class="f-desc">Minimum window height in CSS pixels.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>These are hints, not requirements &mdash; viewers MAY override them based on the user's environment or platform conventions.</p>
-
-        <h3>4.8 &middot; Example: minimal valid manifest</h3>
-        <pre class="code">{
-  <span class="k">"spec_version"</span>: <span class="s">"0.1"</span>,
-  <span class="k">"id"</span>: <span class="s">"org.example.minimal"</span>,
-  <span class="k">"version"</span>: <span class="s">"1.0.0"</span>,
-  <span class="k">"title"</span>: <span class="s">"Minimal Example"</span>,
-  <span class="k">"entry"</span>: <span class="s">"index.html"</span>
-}</pre>
-
-        <h3>4.9 &middot; Example: full manifest</h3>
-        <pre class="code">{
-  <span class="k">"spec_version"</span>: <span class="s">"0.1"</span>,
-  <span class="k">"id"</span>: <span class="s">"org.example.solar-system"</span>,
-  <span class="k">"version"</span>: <span class="s">"1.2.0"</span>,
-  <span class="k">"title"</span>: <span class="s">"Interactive Solar System"</span>,
-  <span class="k">"description"</span>: <span class="s">"Explore planet orbits and relative scales."</span>,
-  <span class="k">"content_type"</span>: <span class="s">"simulation"</span>,
-  <span class="k">"author"</span>: {
-    <span class="k">"name"</span>: <span class="s">"Jane Doe"</span>,
-    <span class="k">"email"</span>: <span class="s">"jane@example.com"</span>,
-    <span class="k">"url"</span>: <span class="s">"https://janedoe.example.com"</span>
-  },
-  <span class="k">"created"</span>: <span class="s">"2026-05-24T00:00:00Z"</span>,
-  <span class="k">"icon"</span>: <span class="s">"assets/icon.svg"</span>,
-  <span class="k">"entry"</span>: <span class="s">"index.html"</span>,
-  <span class="k">"permissions"</span>: {
-    <span class="k">"network"</span>: <span class="c">false</span>,
-    <span class="k">"camera"</span>: <span class="c">false</span>,
-    <span class="k">"microphone"</span>: <span class="c">false</span>,
-    <span class="k">"storage"</span>: <span class="s">"isolated"</span>,
-    <span class="k">"fullscreen"</span>: <span class="c">true</span>,
-    <span class="k">"peers"</span>: <span class="c">false</span>
-  },
-  <span class="k">"rights"</span>: {
-    <span class="k">"copyright"</span>: <span class="s">"&copy; 2026 Jane Doe"</span>,
-    <span class="k">"license"</span>: <span class="s">"CC-BY-4.0"</span>,
-    <span class="k">"license_url"</span>: <span class="s">"https://creativecommons.org/licenses/by/4.0/"</span>
-  },
-  <span class="k">"viewport"</span>: {
-    <span class="k">"preferred_width"</span>: <span class="c">1280</span>,
-    <span class="k">"preferred_height"</span>: <span class="c">800</span>,
-    <span class="k">"resizable"</span>: <span class="c">true</span>,
-    <span class="k">"min_width"</span>: <span class="c">800</span>,
-    <span class="k">"min_height"</span>: <span class="c">600</span>
-  }
-}</pre>
-
-        <h3>4.10 &middot; Validation</h3>
-        <p>
-          Viewers and tools <strong>SHOULD</strong> validate manifests against the schema before
-          opening a bundle. A formal JSON Schema document for this manifest will be published at
-          <code>portableweb.org/spec/manifest.schema.json</code>. In the meantime, the
-          <a href="/app/">web app's Validate tool</a> runs the equivalent checks client-side.
+          Every declaration is optional by default: if denied or unsupported, the bundle still
+          opens and the API fails as on the Web. The object form adds <code>required</code> and
+          <code>justification</code>; a required capability that is unavailable makes the viewer
+          refuse or clearly warn. There is deliberately no read-only network permission: any
+          request can carry data in its URL &mdash; what protects users is which sites. Viewers
+          <strong>MUST NOT</strong> send audio to a remote speech service outside declared
+          <code>internet</code> access.
         </p>
       </section>
 
-      <!-- 5. Interoperability -->
       <section class="spec-section" id="interop">
-        <span class="sec-num">§5</span>
+        <span class="sec-num">§10</span>
         <h2>Interoperability considerations</h2>
         <p>
-          Interoperability depends on viewers interpreting the manifest consistently, resolving
-          resource paths consistently, and enforcing package boundaries consistently.
-        </p>
-        <p>
-          Implementations <strong>SHOULD</strong> use UTF-8 for manifest data and resource
-          identifiers. Resource paths <strong>SHOULD</strong> be treated as case-sensitive,
-          package-relative paths. Implementations <strong>SHOULD</strong> avoid relying on
-          platform-specific filesystem behavior such as case-insensitive path matching, absolute
-          paths, drive letters, symbolic links, or path separators other than <code>/</code>.
-          Viewers <strong>SHOULD</strong> reject or normalize ambiguous paths, duplicate entries,
-          and references that resolve outside the package boundary.
-        </p>
-        <p>
-          Bundles may contain common web resource formats including HTML, CSS, JavaScript, JSON,
-          images, fonts, audio, and video. Rendering behavior may vary between web engines and
-          viewer implementations, particularly for optional platform features, media codecs, and
-          device APIs. Bundle authors <strong>SHOULD</strong> use widely supported web standards
-          and <strong>SHOULD</strong> declare required or requested capabilities in the manifest.
-          Viewers <strong>SHOULD</strong> ignore unknown manifest fields that are not required
-          for safe processing.
-        </p>
-        <p>
-          A conforming local PortableWeb bundle <strong>SHOULD</strong> be interpretable using
-          only the resources it contains, unless the manifest and viewer policy explicitly allow
-          external network access.
+          Viewers must interpret manifests, resolve case-sensitive package-relative paths, and
+          enforce package boundaries consistently, using UTF-8 throughout. Rendering of optional
+          web features, codecs and device APIs varies between engines; authors should use widely
+          supported standards and declare what they need. Viewers ignore unknown manifest fields,
+          and repackaging tools preserve them. A bundle should work from its own resources alone
+          unless network access is declared and allowed.
         </p>
       </section>
 
-      <!-- 6. Security considerations -->
       <section class="spec-section" id="security">
-        <span class="sec-num">§6</span>
+        <span class="sec-num">§11</span>
         <h2>Security considerations</h2>
         <div class="callout">
-          <strong>Note.</strong> This section states the current, tightened security requirements
-          for PortableWeb implementers. It refines Section&nbsp;6 of the published -01 Internet-Draft,
-          strengthening several SHOULD-level statements to MUST-level as the format's security
-          model has firmed up ahead of the next draft revision.
+          Bundles contain active content and are <strong>untrusted by default</strong>. Viewers run
+          them in a sandbox with no ambient access to the host, local files, device APIs,
+          credentials or other bundles except as declared and allowed.
         </div>
-
-        <h3>6.1 &middot; Untrusted by default</h3>
-        <p>
-          PortableWeb packages can contain active or executable web content, including HTML,
-          ECMAScript/JavaScript and, where supported by the viewer, WebAssembly. Implementations
-          <strong>must</strong> treat PortableWeb packages as untrusted input unless the source
-          and integrity of the package have been independently established.
-        </p>
-
-        <h3>6.2 &middot; Sandboxed execution &amp; capability requests</h3>
-        <p>
-          A viewer that executes active content <strong>must</strong> isolate that content from
-          the viewer application and the host environment. Packaged content <strong>must
-          not</strong> receive ambient access to local files, host credentials, cookies,
-          application data, device APIs, persistent storage, network resources, the clipboard,
-          downloads, popups, external navigation, or privileged host APIs. Access to such
-          capabilities <strong>must</strong> be explicitly permitted by both the viewer or user
-          policy and, where applicable, the package manifest. Manifest capability declarations
-          are requests and <strong>must not</strong> be treated as authorization. A viewer
-          <strong>may</strong> deny or further restrict any requested capability.
-        </p>
-
-        <h3>6.3 &middot; Confidentiality, integrity &amp; trust</h3>
-        <p>
-          PortableWeb packages may contain private or sensitive information, and the safe
-          behavior of active content may depend on the integrity of the package. This media type
-          does not itself provide confidentiality, integrity, authentication, authorization, or
-          replay protection. When those properties are required, they <strong>must</strong> be
-          provided externally, for example through TLS during transport, a trusted distribution
-          channel, operating-system file protections, checksums, digital signatures, or
-          application-level validation.
-        </p>
-
-        <h3>6.4 &middot; Container &amp; resource format security</h3>
-        <p>
-          PortableWeb uses a ZIP container and a JSON manifest and may contain HTML, CSS,
-          JavaScript, WebAssembly, images, fonts, audio, video, and other media. The security
-          considerations of ZIP, JSON, and each embedded resource format apply. Implementations
-          <strong>must</strong> parse the manifest strictly, validate resource references against
-          the manifest and package boundaries, avoid unsafe content sniffing, and
-          <strong>must not</strong> grant privileges based only on a filename extension or
-          declared media type.
-        </p>
-
-        <h3>6.5 &middot; Compression &amp; archive safety</h3>
-        <p>
-          Because PortableWeb uses compression and the ZIP container format, implementations
-          <strong>must</strong> protect against decompression bombs, excessive memory or storage
-          consumption, deeply nested archives, duplicate or ambiguous entry names, absolute
-          paths, path traversal, symbolic links, filename-normalization conflicts, and
-          inconsistencies between ZIP metadata and actual content. Implementations
-          <strong>must</strong> impose limits on uncompressed size, file count, nesting depth,
-          path length, and individual resource size. Extracted resources <strong>must</strong>
-          remain within an application-controlled location.
-        </p>
-
-        <h3>6.6 &middot; External resources &amp; local-first operation</h3>
-        <p>
-          A conforming local PortableWeb package can be interpreted using only the resources
-          contained within the package. Packages may contain optional external links, but
-          external resources are not required to interpret the local package. When external
-          network access or navigation is permitted, the viewer <strong>must</strong> distinguish
-          external resources from packaged resources and mediate access according to the viewer
-          or user policy.
-        </p>
+        <h3>11.1 &middot; Sandbox and permissions</h3>
+        <p>Storage and execution isolated per instance; network mediated; no access to the viewer's privileged interface; no escape by navigation, pop-ups or downloads; no Service Workers. Deny by default; a <code>required</code> marking changes what the user is told, never what is granted.</p>
+        <h3>11.2 &middot; Identity, credentials and copies</h3>
+        <p>Security state is never keyed on the manifest <code>id</code> alone, so copies and impostors share nothing. Credentials and tokens never go in the file, including its user data; they live in protected viewer storage for the instance and are cleared on an unverified update.</p>
+        <h3>11.3 &middot; Integrity and signing</h3>
+        <p>The format itself provides no confidentiality or authentication; use transport security, OS protections or signing. Signing (a companion specification) covers the application region only.</p>
+        <h3>11.4 &middot; ZIP safety</h3>
+        <p>The validation rules are mandatory: decompression bombs, path traversal, links, normalisation-equivalent names, header mismatches, overlaps, CRC failures and files that different readers would read differently are all refused; limits are enforced and nothing is extracted outside viewer-controlled storage.</p>
+        <h3>11.5 &middot; User data in shared files</h3>
+        <p>A bundle with document data carries it when shared. Sharing should ask whether to include or strip it, a stripped copy should be easy to make, and a file is compacted before it leaves the viewer.</p>
       </section>
 
-      <!-- 7. IANA -->
       <section class="spec-section" id="iana">
-        <span class="sec-num">§7</span>
+        <span class="sec-num">§12</span>
         <h2>IANA considerations</h2>
-        <p>The specification registers the following media type in the vendor tree:</p>
+        <p>
+          The media type <code>application/vnd.portableweb+zip</code> is registered in the IANA
+          vendor tree (<a href="https://www.iana.org/assignments/media-types/application/vnd.portableweb+zip">registration</a>,
+          2026-07-21). No further IANA action is requested.
+        </p>
         <div class="table-wrap">
           <table class="field-table">
             <tbody>
-              <tr><td class="f-name">Type name</td><td class="f-desc">application</td></tr>
-              <tr><td class="f-name">Subtype name</td><td class="f-desc">vnd.portableweb+zip</td></tr>
-              <tr><td class="f-name">Required parameters</td><td class="f-desc">None</td></tr>
+              <tr><td class="f-name">Type / subtype</td><td class="f-desc">application / vnd.portableweb+zip</td></tr>
               <tr><td class="f-name">Encoding</td><td class="f-desc">Binary</td></tr>
-              <tr><td class="f-name">Magic number(s)</td><td class="f-desc">50 4B 03 04 (PK\003\004)</td></tr>
-              <tr><td class="f-name">File extension(s)</td><td class="f-desc">.pweb</td></tr>
-              <tr><td class="f-name">Intended usage</td><td class="f-desc">COMMON</td></tr>
-              <tr><td class="f-name">Contact</td><td class="f-desc">Omprakash Selvaraj, maintainer@portableweb.org</td></tr>
-              <tr><td class="f-name">Change controller</td><td class="f-desc">Omprakash Selvaraj</td></tr>
+              <tr><td class="f-name">Magic number(s)</td><td class="f-desc">50 4B 03 04 (PK\003\004), first entry <code>mimetype</code></td></tr>
+              <tr><td class="f-name">File extension(s)</td><td class="f-desc">.pweb (data-only export: .pwebdata)</td></tr>
+              <tr><td class="f-name">Contact / change controller</td><td class="f-desc">Omprakash Selvaraj, maintainer@portableweb.org</td></tr>
             </tbody>
           </table>
         </div>
-        <p>
-          Applications that use this media type: PortableWeb viewer applications, authoring
-          tools, packaging tools, validation tools, document-management systems, file managers,
-          web servers, content-distribution systems, and AI content generation tools that create,
-          distribute, inspect, validate, store, or render PortableWeb packages.
-        </p>
       </section>
 
-      <!-- 8. References -->
       <section class="spec-section" id="references">
-        <span class="sec-num">§8</span>
+        <span class="sec-num">§13</span>
         <h2>References</h2>
         <div class="refs">
           <h3>Normative</h3>
           <dl>
             <dt>[ISO21320]</dt><dd>ISO/IEC 21320-1: Document Container File &mdash; Part 1: Core, 2015.</dd>
-            <dt>[RFC2119]</dt><dd>Bradner, S., &ldquo;Key words for use in RFCs to Indicate Requirement Levels,&rdquo; BCP 14, RFC 2119, March 1997.</dd>
-            <dt>[RFC8174]</dt><dd>Leiba, B., &ldquo;Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words,&rdquo; BCP 14, RFC 8174, May 2017.</dd>
-            <dt>[RFC8259]</dt><dd>Bray, T., &ldquo;The JavaScript Object Notation (JSON) Data Interchange Format,&rdquo; December 2017.</dd>
+            <dt>[RFC1951]</dt><dd>Deutsch, P., &ldquo;DEFLATE Compressed Data Format Specification version 1.3,&rdquo; May 1996.</dd>
+            <dt>[RFC2119], [RFC8174]</dt><dd>BCP 14: requirement-level key words.</dd>
+            <dt>[RFC3629]</dt><dd>UTF-8, a transformation format of ISO 10646.</dd>
+            <dt>[RFC6234]</dt><dd>US Secure Hash Algorithms (SHA and SHA-based HMAC and HKDF).</dd>
+            <dt>[RFC8259]</dt><dd>The JavaScript Object Notation (JSON) Data Interchange Format.</dd>
+            <dt>[UAX15]</dt><dd>Unicode Standard Annex #15: Unicode Normalization Forms.</dd>
+            <dt>[BCP47]</dt><dd>Tags for Identifying Languages.</dd>
           </dl>
           <h3>Informative</h3>
           <dl>
+            <dt>[AUTHORING]</dt><dd><a href="/authoring.md">Authoring PortableWeb bundles: a guide for AI tools and developers.</a></dd>
             <dt>[EPUB3]</dt><dd>&ldquo;EPUB 3.3,&rdquo; W3C, 2023.</dd>
+            <dt>[IWA]</dt><dd>Isolated Web Apps Explainer, WICG.</dd>
+            <dt>[MINIAPP]</dt><dd>&ldquo;MiniApp Packaging,&rdquo; W3C, 2023.</dd>
             <dt>[SEMVER]</dt><dd>&ldquo;Semantic Versioning 2.0.0,&rdquo; 2013.</dd>
             <dt>[SPDX]</dt><dd>&ldquo;SPDX License List.&rdquo;</dd>
             <dt>[WAM]</dt><dd>&ldquo;Web Application Manifest,&rdquo; W3C, 2023.</dd>
-            <dt>[WASM]</dt><dd>&ldquo;WebAssembly Core Specification,&rdquo; W3C, 2022.</dd>
+            <dt>[WEBBUNDLES]</dt><dd>Web Bundles (IETF WPACK).</dd>
             <dt>[ZIP]</dt><dd>APPNOTE.TXT &mdash; .ZIP File Format Specification.</dd>
           </dl>
         </div>
       </section>
 
-      <!-- Status -->
       <section class="spec-section" id="status">
         <span class="sec-num">Status</span>
         <h2>Status &amp; versioning</h2>
         <p>
-          This is <strong>spec version 0.1</strong>. It is registered as an IETF Internet-Draft,
-          submitted as an Independent Submission under BCP&nbsp;78/79 &mdash; a formal but
-          still-evolving public record of the format, open to feedback and revision as it
-          progresses toward a stable v1.0.
+          This is <strong>format version 0.2</strong>, a draft. It is published as the IETF
+          Internet-Draft <code>draft-selvaraj-portableweb-format</code> (revision -02), an
+          individual submission, and developed in the
+          <a href="https://www.w3.org/community/portableweb/">W3C Portable Web Content Format
+          Community Group</a>, open to anyone. Viewers supporting 0.2 should also accept 0.1
+          bundles.
         </p>
         <p>
-          The broader format &mdash; the runtime sandbox, the frozen per-version feature subset,
-          cryptographic signing, storage isolation, and inter-bundle communication &mdash; is out
-          of scope for this document and is being developed in companion specifications through
-          the <a href="https://www.w3.org/community/portableweb/">W3C Portable Web Content Format
-          Community Group</a>, open to anyone.
+          Before v1.0, revisions may make breaking corrections, each listed in the changelogs of
+          <a href="/spec/CONTAINER.md">CONTAINER.md</a> and <a href="/spec/MANIFEST.md">MANIFEST.md</a>.
+          From v1.0 the format is append-only: a bundle declaring <code>"1.0"</code> stays
+          openable by any viewer that claims v1.0 support. That is the archival promise.
         </p>
         <p>
-          Container versions are append-only: new spec versions add features without removing or
-          breaking existing ones, so a bundle that declares <code>spec_version: "1.0"</code> will
-          keep rendering correctly in any v1.0-compatible viewer, indefinitely. This is the basis
-          of the format's archival guarantee.
+          To open bundles, see <a href="/viewers/">viewers</a>.
         </p>
       </section>
 
@@ -898,14 +832,15 @@
   <div class="bottom-links">
     <a class="btn" href="https://datatracker.ietf.org/doc/draft-selvaraj-portableweb-format/">Read the IETF draft</a>
     <a class="btn" href="https://zenodo.org/records/20618881">View on Zenodo (DOI)</a>
-    <a class="btn" href="https://github.com/portableweb/spec">Spec repo on GitHub</a>
+    <a class="btn" href="/spec/CONTAINER.md">Container (Markdown)</a>
+    <a class="btn" href="/spec/MANIFEST.md">Manifest (Markdown)</a>
   </div>
 
   <footer>
     <span>PortableWeb &middot; 2026</span>
     &nbsp;&middot;&nbsp;
     <a href="/">Home</a> &middot;
-    <a href="/app/">App</a> &middot;
+    <a href="/viewers/">Viewers</a> &middot;
     <a href="/contributions/">Contributions</a> &middot;
     <a href="https://www.w3.org/community/portableweb/">W3C CG</a> &middot;
     Spec <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a> &middot;

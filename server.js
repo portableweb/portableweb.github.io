@@ -34,6 +34,10 @@ app.get('/app/jszip.min.js', (_req, res) => {
   res.sendFile(path.join(__dirname, 'node_modules/jszip/dist/jszip.min.js'));
 });
 
+// The browser web app was retired (2026-12-11): /app/ leads to the viewer apps.
+// The service worker keeps its own URL so installed copies can clean themselves up.
+app.get(['/app', '/app/', '/app/index.html'], (req, res) => res.redirect(301, '/viewers/'));
+
 // Static assets
 app.use(express.static(PUBLIC));
 

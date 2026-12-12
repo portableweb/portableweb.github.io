@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120" role="img" aria-label="PortableWeb"><defs><clipPath id="pwi-round"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#pwi-round)"><svg x="0" y="0" width="120" height="120" viewBox="0 0 1024 1024" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>
+    <radialGradient id="background-shade" gradientUnits="objectBoundingBox" cx=".14" cy=".09" r="1.19" color-interpolation="sRGB">
+      <stop offset="0" stop-color="#F2F4F7"/>
+      <stop offset=".40" stop-color="#F2F4F7"/>
+      <stop offset=".74" stop-color="#F2F4F7"/>
+      <stop offset="1" stop-color="#F2F4F7"/>
+    </radialGradient>
+    <path id="silhouette" d="M3 1H13A2 2 0 0 1 15 3V10L10 15H3A2 2 0 0 1 1 13V3A2 2 0 0 1 3 1Z"/>
+    <path id="fold-shape" d="M10 15V12A2 2 0 0 1 12 10H15L10 15Z"/>
+    <clipPath id="window-clip">
+      <use xlink:href="#silhouette"/>
+    </clipPath>
+    <clipPath id="body-clip">
+      <path d="M1 5V13A2 2 0 0 0 3 15H10V12A2 2 0 0 1 12 10H15V5H1Z"/>
+    </clipPath>
+    <clipPath id="bar-clip">
+      <path d="M3 1A2 2 0 0 0 1 3V5H15V3A2 2 0 0 0 13 1H3Z"/>
+    </clipPath>
+    <clipPath id="fold-clip">
+      <use xlink:href="#fold-shape"/>
+    </clipPath>
+    <filter id="ambient-blur" x="-35%" y="-35%" width="170%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation=".63"/>
+    </filter>
+    <filter id="cast-blur" x="-24%" y="-24%" width="148%" height="158%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation=".25"/>
+    </filter>
+    <filter id="contact-blur" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation=".078"/>
+    </filter>
+    <filter id="fold-blur" x="-38%" y="-38%" width="176%" height="176%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation=".21"/>
+    </filter>
+    <filter id="button-shadow" x="-55%" y="-55%" width="210%" height="210%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation=".064"/>
+    </filter>
+    <linearGradient id="blue-edge" gradientUnits="userSpaceOnUse" x1="1" y1="1" x2="10" y2="16">
+      <stop offset="0" stop-color="#1466A9"/>
+      <stop offset="0.53" stop-color="#03438D"/>
+      <stop offset="1" stop-color="#032B6A"/>
+    </linearGradient>
+    <linearGradient id="gold-edge" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="14" y2="14">
+      <stop offset="0" stop-color="#DB9B0C"/>
+      <stop offset="0.55" stop-color="#C47E03"/>
+      <stop offset="1" stop-color="#AD7001"/>
+    </linearGradient>
+    <radialGradient id="blue-enamel" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(3.2359 4.7768) rotate(-27.165) scale(22.0389 11.7008)">
+      <stop offset="0" stop-color="#8CDAFD"/>
+      <stop offset="0.03894" stop-color="#8CDAFD"/>
+      <stop offset="0.15435" stop-color="#68C7FD"/>
+      <stop offset="0.29793" stop-color="#4CB6FE"/>
+      <stop offset="0.44156" stop-color="#2899F2"/>
+      <stop offset="0.57568" stop-color="#1582E6"/>
+      <stop offset="0.68687" stop-color="#0B72DA"/>
+      <stop offset="0.80024" stop-color="#0360CB"/>
+      <stop offset="1" stop-color="#0046B0"/>
+    </radialGradient>
+    <radialGradient id="navy" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-4.3101 -5) rotate(7.259) scale(26.1883 11.2443)">
+      <stop offset="0" stop-color="#67B9ED"/>
+      <stop offset="0.55627" stop-color="#67B9ED"/>
+      <stop offset="0.606" stop-color="#378BCD"/>
+      <stop offset="0.6648" stop-color="#1A67AE"/>
+      <stop offset="0.74648" stop-color="#0C4D93"/>
+      <stop offset="0.81177" stop-color="#063E80"/>
+      <stop offset="0.85797" stop-color="#023472"/>
+      <stop offset="0.91392" stop-color="#012B66"/>
+      <stop offset="1" stop-color="#01265D"/>
+    </radialGradient>
+    <radialGradient id="header-edge" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(8 -5) rotate(-19.448) scale(26.7936 11.7928)">
+      <stop offset="0" stop-color="#BCECFC"/>
+      <stop offset="0.42116" stop-color="#BCECFC"/>
+      <stop offset="0.42474" stop-color="#B8EBFC"/>
+      <stop offset="0.44906" stop-color="#A9E6FD"/>
+      <stop offset="0.51729" stop-color="#80CEFA"/>
+      <stop offset="0.61606" stop-color="#57B4F4"/>
+      <stop offset="0.72113" stop-color="#287BC3"/>
+      <stop offset="0.91931" stop-color="#014394"/>
+      <stop offset="1" stop-color="#094894"/>
+    </radialGradient>
+    <radialGradient id="header-glint" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(5.1526 -4.9938) rotate(-10.525) scale(13.9549 14.0028)">
+      <stop offset="0" stop-color="#ECFCFE"/>
+      <stop offset="0.4281" stop-color="#ECFCFE"/>
+      <stop offset="0.43243" stop-color="#E7FBFE"/>
+      <stop offset="0.46325" stop-color="#EDFCFE"/>
+      <stop offset="0.55957" stop-color="#D0F5FC"/>
+      <stop offset="0.69086" stop-color="#88D5FF"/>
+      <stop offset="0.81174" stop-color="#3482CB"/>
+      <stop offset="0.94879" stop-color="#1059AA"/>
+      <stop offset="1" stop-color="#1258A5"/>
+    </radialGradient>
+    <filter id="header-edge-softness" filterUnits="userSpaceOnUse" x="0" y="0" width="16" height="6" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation=".034"/>
+    </filter>
+    <filter id="header-glint-softness" filterUnits="userSpaceOnUse" x="0" y="0" width="16" height="6" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation=".013"/>
+    </filter>
+    <linearGradient id="seam-shadow" x1="0" y1="5" x2="0" y2="5.30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#093969" stop-opacity=".36"/>
+      <stop offset=".29" stop-color="#0E4A80" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#165589" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="seam-light" gradientUnits="userSpaceOnUse" x1="1" y1="5" x2="15" y2="5">
+      <stop offset="0" stop-color="#C8F2FF" stop-opacity="1"/>
+      <stop offset="0.6" stop-color="#ACDFFF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#62BCFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <radialGradient id="gold-curl" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(12.5 8.9842) rotate(-43.779) scale(12.0183 2.6593)">
+      <stop offset="0" stop-color="#FDFEC5"/>
+      <stop offset="0.15997" stop-color="#FDFEC5"/>
+      <stop offset="0.24423" stop-color="#FDF696"/>
+      <stop offset="0.35469" stop-color="#FDE763"/>
+      <stop offset="0.49631" stop-color="#FED431"/>
+      <stop offset="0.64615" stop-color="#FCC014"/>
+      <stop offset="0.76956" stop-color="#EEAC0D"/>
+      <stop offset="0.86094" stop-color="#E19D09"/>
+      <stop offset="1" stop-color="#DC9707"/>
+    </radialGradient>
+    <linearGradient id="fold-lip" gradientUnits="userSpaceOnUse" x1="10" y1="14.6" x2="14.4" y2="9.3">
+      <stop offset="0" stop-color="#FFE375" stop-opacity="0.89"/>
+      <stop offset="0.25" stop-color="#FFF7A4" stop-opacity="0.96"/>
+      <stop offset="0.54" stop-color="#FFFFD0" stop-opacity="1"/>
+      <stop offset="1" stop-color="#FFF6A4" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="crease" gradientUnits="userSpaceOnUse" x1="10" y1="15" x2="15" y2="10">
+      <stop offset="0" stop-color="#FFF09B" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#FFFBCD" stop-opacity="1"/>
+      <stop offset="1" stop-color="#FFF3A6" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="1" y1="5" x2="10.4" y2="15.25">
+      <stop offset="0" stop-color="#4FCDFD" stop-opacity="0.96"/>
+      <stop offset="0.28" stop-color="#32ABF4" stop-opacity="0.98"/>
+      <stop offset="0.74" stop-color="#1679DF" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#1973CF" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="body-glint" gradientUnits="userSpaceOnUse" x1="1" y1="5" x2="10.4" y2="15.25">
+      <stop offset="0" stop-color="#BFF2FF" stop-opacity="0.9"/>
+      <stop offset="0.46" stop-color="#77CDFF" stop-opacity="0.74"/>
+      <stop offset="1" stop-color="#3F9BFA" stop-opacity="0.66"/>
+    </linearGradient>
+    <radialGradient id="pearl" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-0.1481 -0.425) rotate(-1.934) scale(1.1006 0.914)">
+      <stop offset="0" stop-color="#FEFEFE"/>
+      <stop offset="0.01266" stop-color="#FEFEFE"/>
+      <stop offset="0.14241" stop-color="#FEFEFE"/>
+      <stop offset="0.27609" stop-color="#FDFDFD"/>
+      <stop offset="0.42107" stop-color="#FAFBF9"/>
+      <stop offset="0.58154" stop-color="#F4F5F4"/>
+      <stop offset="0.73128" stop-color="#E9EDED"/>
+      <stop offset="0.87412" stop-color="#DCE4E6"/>
+      <stop offset="1" stop-color="#D1DCE0"/>
+    </radialGradient>
+    <linearGradient id="pearl-rim" gradientUnits="userSpaceOnUse" x1="-0.2" y1="-0.55" x2="0.14" y2="0.55">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.47" stop-color="#F1F6F7"/>
+      <stop offset="1" stop-color="#B9C9D3"/>
+    </linearGradient>
+    <g id="button">
+      <circle cy="0.085" r="0.607" fill="#042449" opacity=".63" filter="url(#button-shadow)"/>
+      <circle cy="0.035" r="0.618" fill="#194674"/>
+      <circle r="0.6" fill="url(#pearl)"/>
+      <circle r="0.582" fill="none" stroke="url(#pearl-rim)" stroke-width="0.036"/>
+    </g>
+  </defs>
+  <g id="background">
+    <rect width="1024" height="1024" fill="url(#background-shade)"/>
+  </g>
+  <g id="window" transform="translate(512 512) rotate(-20) scale(46.08) translate(-8 -8)">
+    <g id="cast-shadow">
+      <use xlink:href="#silhouette" transform="translate(.03 .57)" fill="#4B4266" opacity=".22" filter="url(#ambient-blur)"/>
+      <use xlink:href="#silhouette" transform="translate(.055 .29)" fill="#453A5E" opacity=".35" filter="url(#cast-blur)"/>
+      <use xlink:href="#silhouette" transform="translate(.035 .16)" fill="#352D4A" opacity=".39" filter="url(#contact-blur)"/>
+    </g>
+    <g id="edge">
+      <use xlink:href="#silhouette" transform="translate(.037 .14)" fill="url(#blue-edge)"/>
+      <path d="M15 10L15.037 10.14L10.037 15.14L10 15Z" fill="url(#gold-edge)"/>
+      <use xlink:href="#silhouette" fill="url(#blue-enamel)"/>
+    </g>
+    <g id="blue-window">
+      <path id="page-body" d="M1 5V13A2 2 0 0 0 3 15H10V12A2 2 0 0 1 12 10H15V5H1Z" fill="url(#blue-enamel)"/>
+      <g clip-path="url(#body-clip)">
+        <rect x="1" y="5" width="14" height=".31" fill="url(#seam-shadow)"/>
+      </g>
+    </g>
+    <g id="title-bar-finish">
+      <path id="title-bar" d="M3 1A2 2 0 0 0 1 3V5H15V3A2 2 0 0 0 13 1H3Z" fill="url(#navy)"/>
+      <g clip-path="url(#bar-clip)" fill="none">
+        <path d="M1 5.13V3A2 2 0 0 1 3 1H13A2 2 0 0 1 15 3V5.13" stroke="url(#header-edge)" stroke-width=".249" filter="url(#header-edge-softness)"/>
+        <path d="M1.076 5.09V3A1.924 1.924 0 0 1 3 1.076H13A1.924 1.924 0 0 1 14.924 3V5.09" stroke="url(#header-glint)" stroke-width=".047" filter="url(#header-glint-softness)"/>
+      </g>
+      <path d="M1.06 5.018H14.94" fill="none" stroke="url(#seam-light)" stroke-width=".048"/>
+    </g>
+    <g id="bevel" clip-path="url(#window-clip)" fill="none">
+      <path d="M10 15H3A2 2 0 0 1 1 13V5M15 5V10" stroke="url(#rim)" stroke-width=".20"/>
+      <path d="M1.076 5.03V13A1.924 1.924 0 0 0 3 14.924H10M14.924 5.03V10" stroke="url(#body-glint)" stroke-width=".045"/>
+    </g>
+    <g id="gold-fold">
+      <g clip-path="url(#window-clip)">
+        <use xlink:href="#fold-shape" transform="translate(-.07 .065)" fill="#073C77" opacity=".58" filter="url(#fold-blur)"/>
+        <use xlink:href="#fold-shape" transform="translate(-.037 -.012)" fill="#164767" opacity=".48" filter="url(#contact-blur)"/>
+      </g>
+      <path id="folded-corner" d="M10 15V12A2 2 0 0 1 12 10H15L10 15Z" fill="url(#gold-curl)"/>
+      <g clip-path="url(#fold-clip)">
+        <path d="M10 15V12A2 2 0 0 1 12 10H15" fill="none" stroke="url(#fold-lip)" stroke-width=".194"/>
+        <path d="M10 15L15 10" fill="none" stroke="url(#crease)" stroke-width=".121"/>
+      </g>
+    </g>
+    <g id="window-controls">
+      <use xlink:href="#button" transform="translate(3 3)"/>
+      <use xlink:href="#button" transform="translate(6 3)"/>
+      <use xlink:href="#button" transform="translate(9 3)"/>
+    </g>
+  </g></svg></g></svg>

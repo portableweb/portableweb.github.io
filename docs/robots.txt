@@ -14,5 +14,19 @@ User-agent: PerplexityBot
 Allow: /
 User-agent: CCBot
 Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# For AI tools: https://portableweb.org/llms.txt
 
 Sitemap: https://portableweb.org/sitemap.xml

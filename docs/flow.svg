@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" width="1280" height="460" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="The PortableWeb loop: you ask any AI to build interactive web content, it is generated, you pack it as a single .pweb file, and it runs everywhere on phone, Mac, PC, or shared with a friend.">
+  <title>The file format for a portable web bundle, built to run everywhere</title>
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/><stop offset="0.5" stop-color="#60a5fa"/><stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <linearGradient id="gradTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/><stop offset="0.46" stop-color="#2563eb"/><stop offset="1" stop-color="#20d6d2"/>
+    </linearGradient>
+    <linearGradient id="trackFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a2a45"/><stop offset="0.5" stop-color="#3a3a60"/><stop offset="1" stop-color="#2a2a45"/>
+    </linearGradient>
+    <radialGradient id="pulseGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.9"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="cardClip"><rect width="1280" height="460" rx="22"/></clipPath>
+  </defs>
+  <rect width="1280" height="460" rx="22" fill="#0b0b15"/>
+  <rect x="0" y="0" width="1280" height="5" fill="url(#gradTile)" clip-path="url(#cardClip)"/>
+  <ellipse cx="180" cy="120" rx="360" ry="220" fill="#7c3aed" opacity="0.10"/>
+  <ellipse cx="1120" cy="360" rx="380" ry="240" fill="#20d6d2" opacity="0.08"/>
+  <text x="64" y="62" fill="#f3f3ff" font-size="27" font-weight="700" letter-spacing="-0.5">The file format for a portable web bundle, <tspan fill="url(#grad)">built to run everywhere.</tspan></text>
+  <text x="64" y="92" fill="#8f8fc0" font-size="17">Anything built with web technology — by hand or with any AI tool — saved as one portable, shareable <tspan fill="#a78bfa" font-weight="600">.pweb</tspan> file.</text>
+  <line x1="300" y1="250" x2="1006" y2="250" stroke="url(#trackFade)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <g>
+    <circle r="22" fill="url(#pulseGlow)">
+      <animate attributeName="cx" dur="8s" repeatCount="indefinite" values="300;300;540;540;780;780;1006;1006" keyTimes="0;0.18;0.34;0.5;0.62;0.74;0.9;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"/>
+      <animate attributeName="cy" dur="8s" repeatCount="indefinite" values="250;250" keyTimes="0;1"/>
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;1;1;1;1;1;1;0" keyTimes="0;0.1;0.34;0.5;0.62;0.74;0.9;1"/>
+    </circle>
+    <circle r="5" fill="#bae6fd">
+      <animate attributeName="cx" dur="8s" repeatCount="indefinite" values="300;300;540;540;780;780;1006;1006" keyTimes="0;0.18;0.34;0.5;0.62;0.74;0.9;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1"/>
+      <animate attributeName="cy" dur="8s" repeatCount="indefinite" values="250;250" keyTimes="0;1"/>
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;1;1;1;1;1;1;0" keyTimes="0;0.1;0.34;0.5;0.62;0.74;0.9;1"/>
+    </circle>
+  </g>
+  <g>
+    <rect x="64" y="150" width="232" height="206" rx="16" fill="#13131f" stroke="#2b2b45" stroke-width="1.5"/>
+    <rect x="64" y="150" width="232" height="206" rx="16" fill="none" stroke="#a78bfa" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0.9;0.9;0;0;0;0" keyTimes="0;0.04;0.18;0.24;0.6;0.9;1"/>
+    </rect>
+    <circle cx="92" cy="182" r="11" fill="#23233a"/>
+    <circle cx="92" cy="182" r="4" fill="url(#grad)"/>
+    <text x="112" y="187" fill="#8f8fc0" font-size="13" font-weight="600" letter-spacing="0.5">YOU</text>
+    <g>
+      <g><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.25;0.2625;0.9875;1"/><text x="92" y="232" fill="#dcdcf5" font-size="18" font-weight="500">Build me an</text><text x="92" y="258" fill="#dcdcf5" font-size="18" font-weight="500">interactive 3D</text><text x="92" y="284" fill="#dcdcf5" font-size="18" font-weight="500">periodic table.</text></g>
+      <g opacity="0"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2375;0.25;0.5;0.5125;1"/><text x="92" y="232" fill="#dcdcf5" font-size="18" font-weight="500">Make a 3D</text><text x="92" y="258" fill="#dcdcf5" font-size="18" font-weight="500">photo album of</text><text x="92" y="284" fill="#dcdcf5" font-size="18" font-weight="500">our trip.</text></g>
+      <g opacity="0"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4875;0.5;0.75;0.7625;1"/><text x="92" y="232" fill="#dcdcf5" font-size="18" font-weight="500">Code a little</text><text x="92" y="258" fill="#dcdcf5" font-size="18" font-weight="500">arcade game</text><text x="92" y="284" fill="#dcdcf5" font-size="18" font-weight="500">I can play.</text></g>
+      <g opacity="0"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7375;0.75;1"/><text x="92" y="232" fill="#dcdcf5" font-size="18" font-weight="500">An interactive</text><text x="92" y="258" fill="#dcdcf5" font-size="18" font-weight="500">report for my</text><text x="92" y="284" fill="#dcdcf5" font-size="18" font-weight="500">boss.</text></g>
+    </g>
+    <rect x="92" y="298" width="11" height="20" rx="1.5" fill="#a78bfa">
+      <animate attributeName="opacity" dur="1s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.4;0.5;0.9;1"/>
+    </rect>
+    <text x="180" y="392" text-anchor="middle" fill="#6f6f9e" font-size="14" font-weight="600" letter-spacing="1.4">01 · ASK ANY AI</text>
+  </g>
+  <g>
+    <rect x="364" y="150" width="232" height="206" rx="16" fill="#13131f" stroke="#2b2b45" stroke-width="1.5"/>
+    <rect x="364" y="150" width="232" height="206" rx="16" fill="none" stroke="#60a5fa" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.9;0.9;0;0;0" keyTimes="0;0.18;0.26;0.5;0.56;0.9;1"/>
+    </rect>
+    <line x1="364" y1="180" x2="596" y2="180" stroke="#2b2b45" stroke-width="1.2"/>
+    <circle cx="382" cy="165" r="3.5" fill="#3a3a5c"/><circle cx="396" cy="165" r="3.5" fill="#3a3a5c"/><circle cx="410" cy="165" r="3.5" fill="#3a3a5c"/>
+    <text x="582" y="169" text-anchor="end" fill="#5b5b86" font-size="11" font-weight="600" letter-spacing="0.8">ANY AI TOOL</text>
+    <g>
+      <g transform="translate(480,272)"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.25;0.2625;0.9875;1"/>
+        <g transform="skewX(-12) scale(1,0.86)">
+          <g fill="#2563eb"><rect x="-78" y="-46" width="15" height="15" rx="2"/><rect x="-60" y="-46" width="15" height="15" rx="2"/><rect x="-42" y="-46" width="15" height="15" rx="2"/><rect x="-24" y="-46" width="15" height="15" rx="2"/><rect x="-6" y="-46" width="15" height="15" rx="2"/><rect x="12" y="-46" width="15" height="15" rx="2"/><rect x="30" y="-46" width="15" height="15" rx="2"/><rect x="48" y="-46" width="15" height="15" rx="2"/><rect x="-78" y="-28" width="15" height="15" rx="2"/><rect x="-60" y="-28" width="15" height="15" rx="2"/><rect x="-42" y="-28" width="15" height="15" rx="2"/><rect x="-24" y="-28" width="15" height="15" rx="2"/><rect x="-6" y="-28" width="15" height="15" rx="2"/><rect x="12" y="-28" width="15" height="15" rx="2"/><rect x="30" y="-28" width="15" height="15" rx="2"/><rect x="48" y="-28" width="15" height="15" rx="2"/><rect x="-78" y="-10" width="15" height="15" rx="2"/><rect x="-60" y="-10" width="15" height="15" rx="2"/><rect x="-42" y="-10" width="15" height="15" rx="2"/><rect x="-24" y="-10" width="15" height="15" rx="2"/><rect x="-6" y="-10" width="15" height="15" rx="2"/><rect x="12" y="-10" width="15" height="15" rx="2"/><rect x="30" y="-10" width="15" height="15" rx="2"/><rect x="48" y="-10" width="15" height="15" rx="2"/></g>
+          <rect x="-42" y="-28" width="15" height="15" rx="2" fill="#5eead4"/>
+          <rect x="12" y="-10" width="15" height="15" rx="2" fill="#a78bfa"/>
+        </g>
+      </g>
+      <g transform="translate(480,268)" opacity="0"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2375;0.25;0.5;0.5125;1"/>
+        <rect x="-60" y="-44" width="80" height="58" rx="4" fill="#23233a" stroke="#3a3a5c" stroke-width="1.5" transform="rotate(-11)"/>
+        <rect x="-40" y="-40" width="80" height="58" rx="4" fill="#2b2b45" stroke="#4a4a72" stroke-width="1.5" transform="rotate(-2)"/>
+        <g transform="rotate(8)">
+          <rect x="-18" y="-36" width="80" height="58" rx="4" fill="#1c2540" stroke="#60a5fa" stroke-width="1.6"/>
+          <circle cx="6" cy="-16" r="9" fill="#5eead4"/>
+          <path d="M-14 18 L8 -4 L22 10 L34 0 L62 22 Z" fill="#2563eb"/>
+        </g>
+      </g>
+      <g transform="translate(480,272)" opacity="0"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4875;0.5;0.75;0.7625;1"/>
+        <rect x="-72" y="-46" width="144" height="92" rx="6" fill="#0c1424" stroke="#2563eb" stroke-width="1.5"/>
+        <circle cx="-30" cy="-20" r="6" fill="#5eead4"/><circle cx="18" cy="6" r="6" fill="#a78bfa"/>
+        <rect x="-44" y="30" width="40" height="7" rx="3.5" fill="#60a5fa"/><rect x="10" y="30" width="40" height="7" rx="3.5" fill="#60a5fa"/>
+        <path d="M40 -30 l10 10 l-10 10 l-10 -10 z" fill="#fbbf24"/>
+      </g>
+      <g transform="translate(480,278)" opacity="0"><animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7375;0.75;1"/>
+        <rect x="-30" y="-8" width="16" height="30" rx="2" fill="#2563eb"/><rect x="-8" y="-22" width="16" height="44" rx="2" fill="#60a5fa"/>
+        <rect x="14" y="-38" width="16" height="60" rx="2" fill="#5eead4"/><rect x="36" y="-26" width="16" height="48" rx="2" fill="#a78bfa"/>
+        <path d="M-28 -2 L-2 -16 L20 -30 L46 -38" fill="none" stroke="#f3f3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="-38" y1="24" x2="56" y2="24" stroke="#3a3a5c" stroke-width="1.5"/>
+      </g>
+    </g>
+    <text x="480" y="392" text-anchor="middle" fill="#6f6f9e" font-size="14" font-weight="600" letter-spacing="1.4">02 · IT BUILDS</text>
+  </g>
+  <g>
+    <rect x="664" y="150" width="232" height="206" rx="16" fill="#13131f" stroke="#2b2b45" stroke-width="1.5"/>
+    <rect x="664" y="150" width="232" height="206" rx="16" fill="none" stroke="#5eead4" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0;0.9;0.9;0;0" keyTimes="0;0.5;0.56;0.6;0.74;0.82;1"/>
+    </rect>
+    <g transform="translate(780,248)" filter="url(#soft)">
+      <g opacity="0.25">
+        <animateTransform attributeName="transform" type="scale" dur="8s" repeatCount="indefinite" values="0.6;0.6;1.08;1;1;0.6" keyTimes="0;0.56;0.66;0.72;0.86;1" additive="sum" calcMode="spline" keySplines="0 0 1 1;0.34 1.3 0.5 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1"/>
+        <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0.25;0.25;1;1;1;0.25" keyTimes="0;0.56;0.66;0.72;0.86;1"/>
+        <g transform="translate(-39,-42) scale(2.4)" fill="url(#gradTile)">
+          <rect x="9" y="6.5" width="18" height="5" rx="2.5" opacity="0.5"/>
+          <rect x="7" y="11" width="22" height="6" rx="3" opacity="0.74"/>
+          <rect x="5" y="16.5" width="26" height="13.5" rx="4"/>
+        </g>
+      </g>
+    </g>
+    <g>
+      <text x="780" y="316" text-anchor="middle" fill="#dcdcf5" font-size="19" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace">periodic-table.pweb<animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.25;0.2625;0.9875;1"/></text>
+      <text x="780" y="316" text-anchor="middle" fill="#dcdcf5" font-size="19" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" opacity="0">italy-2026.pweb<animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2375;0.25;0.5;0.5125;1"/></text>
+      <text x="780" y="316" text-anchor="middle" fill="#dcdcf5" font-size="19" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" opacity="0">starhopper.pweb<animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4875;0.5;0.75;0.7625;1"/></text>
+      <text x="780" y="316" text-anchor="middle" fill="#dcdcf5" font-size="19" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" opacity="0">q3-review.pweb<animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7375;0.75;1"/></text>
+    </g>
+    <text x="780" y="392" text-anchor="middle" fill="#6f6f9e" font-size="14" font-weight="600" letter-spacing="1.4">03 · PACK AS .PWEB</text>
+  </g>
+  <g>
+    <g transform="translate(1006,160)">
+      <rect width="124" height="86" rx="13" fill="#13131f" stroke="#2b2b45" stroke-width="1.5"/>
+      <rect width="124" height="86" rx="13" fill="none" stroke="url(#grad)" stroke-width="1.8" opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.95;0.95;0.45;0.45" keyTimes="0;0.79;0.83;0.95;0.97;1"/></rect>
+      <rect x="20" y="22" width="28" height="44" rx="5" fill="none" stroke="#8585b5" stroke-width="2"/><line x1="29" y1="60" x2="39" y2="60" stroke="#8585b5" stroke-width="2" stroke-linecap="round"/><text x="62" y="48" fill="#9a9ac8" font-size="13" font-weight="600">Phone</text>
+    </g>
+  
+    <g transform="translate(1142,160)">
+      <rect width="124" height="86" rx="13" fill="#13131f" stroke="#2b2b45" stroke-width="1.5"/>
+      <rect width="124" height="86" rx="13" fill="none" stroke="url(#grad)" stroke-width="1.8" opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.95;0.95;0.45;0.45" keyTimes="0;0.83;0.87;0.95;0.97;1"/></rect>
+      <rect x="16" y="22" width="40" height="28" rx="3" fill="none" stroke="#8585b5" stroke-width="2"/><line x1="36" y1="50" x2="36" y2="58" stroke="#8585b5" stroke-width="2"/><line x1="26" y1="60" x2="46" y2="60" stroke="#8585b5" stroke-width="2" stroke-linecap="round"/><text x="68" y="48" fill="#9a9ac8" font-size="13" font-weight="600">PC</text>
+    </g>
+  
+    <g transform="translate(1006,254)">
+      <rect width="124" height="86" rx="13" fill="#13131f" stroke="#2b2b45" stroke-width="1.5"/>
+      <rect width="124" height="86" rx="13" fill="none" stroke="url(#grad)" stroke-width="1.8" opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.95;0.95;0.45;0.45" keyTimes="0;0.87;0.91;0.95;0.97;1"/></rect>
+      <rect x="14" y="22" width="40" height="26" rx="3" fill="none" stroke="#8585b5" stroke-width="2"/><path d="M10 52 h48 l4 6 h-56 z" fill="#8585b5"/><text x="68" y="46" fill="#9a9ac8" font-size="13" font-weight="600">Mac</text>
+    </g>
+  
+    <g transform="translate(1142,254)">
+      <rect width="124" height="86" rx="13" fill="#13131f" stroke="#2b2b45" stroke-width="1.5"/>
+      <rect width="124" height="86" rx="13" fill="none" stroke="url(#grad)" stroke-width="1.8" opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.95;0.95;0.45;0.45" keyTimes="0;0.91;0.95;0.98;0.99;1"/></rect>
+      <circle cx="34" cy="34" r="8" fill="none" stroke="#8585b5" stroke-width="2"/><path d="M22 58 a12 12 0 0 1 24 0" fill="none" stroke="#8585b5" stroke-width="2" stroke-linecap="round"/><text x="58" y="48" fill="#9a9ac8" font-size="13" font-weight="600">Friend<animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.7375;0.75;0.9875;1"/></text><text x="58" y="48" fill="#9a9ac8" font-size="13" font-weight="600" opacity="0">Boss<animate attributeName="opacity" dur="32s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.7375;0.75;1"/></text>
+    </g>
+  </g>
+  <text x="64" y="436" font-size="17" font-weight="500"><tspan fill="#dcdcf5" font-weight="600">A web app, treated like a document — run anywhere, fully offline.</tspan><tspan fill="#7d7daf"> And as AI models mature, they’ll generate .pweb directly.</tspan></text>
+</svg>

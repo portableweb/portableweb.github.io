@@ -1,0 +1,32 @@
+{
+  "format": "portableweb-viewer-versions",
+  "format_version": 1,
+  "updated": "2026-12-11",
+  "about": "https://portableweb.org/viewers/versions/",
+  "platforms": {
+    "android": {
+      "name": "Android",
+      "get": null,
+      "latest": null,
+      "minimum": []
+    },
+    "ios": {
+      "name": "iPhone & iPad",
+      "get": null,
+      "latest": null,
+      "minimum": []
+    },
+    "macos": {
+      "name": "macOS",
+      "get": null,
+      "latest": null,
+      "minimum": []
+    },
+    "windows": {
+      "name": "Windows",
+      "get": null,
+      "latest": null,
+      "minimum": []
+    }
+  }
+}

@@ -1,0 +1,102 @@
+/* ============================================================
+   PortableWeb site theme — the viewer's palette (library-ui
+   styles.ts): neutral zinc greys, near-black on off-white in light
+   mode, the reverse in dark mode, no colour accent. Follows the
+   system setting, or the header switch (System / Light / Dark, theme.js). Loaded last on every page, so it overrides the
+   older per-page colours. Illustrations keep their own colours.
+   ============================================================ */
+:root {
+  --ink:          #18181b;   /* viewer --text */
+  --ink-soft:     #3f3f46;
+  --paper:        #f7f7f8;   /* viewer --bg */
+  --paper-shadow: #f1f1f3;   /* viewer --tonal */
+  --paper-darker: #e8e8eb;   /* viewer --tonal-hover */
+  --surface:      #f1f1f3;
+  --accent:       #18181b;   /* viewer --primary */
+  --accent-soft:  #3f3f46;
+  --on-accent:    #ffffff;
+  --rule:         #e4e4e7;   /* viewer --border */
+  --border:       #e4e4e7;
+  --muted:        #5f5f66;   /* viewer --muted */
+  --muted-soft:   #a1a1aa;   /* viewer --faint */
+  --good:         #1d6b43;   /* viewer --ok */
+  --gradient:     linear-gradient(var(--accent), var(--accent));
+  color-scheme: light;
+}
+/* Dark: chosen in the header switch, or the system's setting when the switch
+   is on System (no data-theme attribute). */
+:root[data-theme="dark"] {
+    --ink:          #f2f2f3;
+    --ink-soft:     #d4d4d8;
+    --paper:        #111112;
+    --paper-shadow: #18181a;
+    --paper-darker: #232326;
+    --surface:      #1e1e21;
+    --accent:       #f2f2f3;
+    --accent-soft:  #d4d4d8;
+    --on-accent:    #111112;
+    --rule:         #2e2e32;
+    --border:       #2e2e32;
+    --muted:        #a1a1a8;
+    --muted-soft:   #71717a;
+    --good:         #6fcf97;
+    color-scheme: dark;
+  }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink:          #f2f2f3;
+    --ink-soft:     #d4d4d8;
+    --paper:        #111112;
+    --paper-shadow: #18181a;
+    --paper-darker: #232326;
+    --surface:      #1e1e21;
+    --accent:       #f2f2f3;
+    --accent-soft:  #d4d4d8;
+    --on-accent:    #111112;
+    --rule:         #2e2e32;
+    --border:       #2e2e32;
+    --muted:        #a1a1a8;
+    --muted-soft:   #71717a;
+    --good:         #6fcf97;
+    color-scheme: dark;
+  }
+}
+
+/* Text that was painted with the gradient: plain text colour. */
+h1.hero-title .accent, .pull .accent {
+  background: none; -webkit-text-fill-color: currentColor; color: var(--ink);
+}
+/* Filled controls: viewer primary button (dark fill, light text; inverted in dark mode). */
+.btn.primary, .cred-badge.ietf, .mock-hero .mh-btn {
+  background: var(--accent); color: var(--on-accent); border-color: var(--accent);
+}
+/* Links: text colour with an underline, as in the viewer. */
+a { color: var(--ink); }
+code { color: var(--ink); }
+
+/* Hero animation panel: the viewer's dark surfaces instead of navy. */
+.flowstage {
+  --fs-bg:     #111112;
+  --fs-card:   #18181a;
+  --fs-card-2: #1e1e21;
+  --fs-line:   #2e2e32;
+  --fs-line-2: #3a3a3e;
+  --fs-ink:    #f2f2f3;
+  --fs-dim:    #d4d4d8;
+  --fs-mute:   #a1a1a8;
+  --fs-faint:  #71717a;
+}
+
+/* Header logo: the app icon on the porcelain tile (icons/logo.svg), not the
+   one-colour mark (Oms, 2026-12-11). */
+.mark-glyph, .site-glyph { width: 28px; height: 28px; display: block; flex-shrink: 0; }
+
+/* The header's theme switch (theme.js): System / Light / Dark. */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--ink);
+  font: 500 0.68rem/1 var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; flex-shrink: 0;
+}
+.theme-toggle:hover { background: var(--paper-shadow); }
+.theme-toggle svg { width: 14px; height: 14px; }

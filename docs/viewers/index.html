@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>try{var t=localStorage.getItem("pweb-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a PortableWeb viewer &mdash; open .pweb files</title>
+  <meta name="description" content="Where to get a PortableWeb viewer to open .pweb files on Android, iPhone and iPad, macOS and Windows. The apps are coming soon.">
+  <link rel="canonical" href="https://portableweb.org/viewers/">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" sizes="any">
+
+  <link rel="stylesheet" href="../fonts/fonts.css">
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1ab4277d7670401b84b3ea2daad6a745"}'></script><!-- End Cloudflare Web Analytics -->
+  <style>
+    :root {
+      --ink:        #0f0f1a;
+      --ink-soft:   #2d2d50;
+      --paper:      #f7f8ff;
+      --surface:    #edeeff;
+      --border:     rgba(15,15,26,0.12);
+      --accent:     #7c3aed;
+      --muted:      #6565a0;
+      --gradient:   linear-gradient(135deg, #7c3aed 0%, #2563eb 46%, #20d6d2 100%);
+      --serif:      "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --sans:       "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --mono:       "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:      #e8e8ff;
+        --ink-soft: #b0b0d8;
+        --paper:    #08080f;
+        --surface:  #0f0f1e;
+        --border:   rgba(232,232,255,0.1);
+        --muted:    #7070a8;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; transition: opacity 0.15s; }
+    a:hover { opacity: 0.7; }
+
+    /* Scrollbar */
+    * { scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+    ::-webkit-scrollbar { width: 13px; height: 13px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--muted);
+      border-radius: 10px;
+      border: 3px solid var(--paper);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background-color: var(--ink-soft); }
+    ::-webkit-scrollbar-corner { background: transparent; }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+
+    /* Header */
+    header.site {
+      padding: 2rem 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .site-home { color: var(--muted); border-bottom: none; display: flex; align-items: center; gap: 0.5rem; }
+    .site-home:hover { color: var(--ink); opacity: 1; }
+    .site-glyph { width: 22px; height: 22px; color: var(--ink); display: block; flex-shrink: 0; }
+    .site-word { font-family: "Geist", var(--sans); font-size: 0.98rem; font-weight: 600; letter-spacing: -0.02em; text-transform: none; color: var(--ink); }
+    .sep { margin: 0 0.25rem; opacity: 0.4; }
+
+    /* Page */
+    .page-header {
+      padding: clamp(3rem, 8vh, 5rem) 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 20px; height: 2px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 600;
+      font-style: normal;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .page-lede {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 34em;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-child { border-bottom: none; }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-style: normal;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    /* Person card */
+    .person {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .person-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gradient);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .person-info { flex: 1; }
+
+    .person-name {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+
+    .person-role {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .person-bio {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .person-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .person-links a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .person-links a:hover { color: var(--accent); border-bottom-color: currentColor; opacity: 1; }
+
+    /* How to contribute */
+    .contrib-ways { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem; }
+
+    .contrib-way {
+      display: grid;
+      grid-template-columns: 2ch 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+
+    .contrib-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    .contrib-text { font-size: 0.95rem; color: var(--ink-soft); }
+    .contrib-way { grid-template-columns: 9.5rem 1fr; }
+    .contrib-num { white-space: nowrap; text-transform: uppercase; }
+    @media (max-width: 480px) { .contrib-way { grid-template-columns: 1fr; gap: 0.15rem; } }
+    .contrib-text strong { color: var(--ink); font-weight: 500; }
+
+    /* Footer */
+    footer {
+      padding: 3rem 0 2.5rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); border-bottom: 1px solid transparent; }
+    footer a:hover { color: var(--ink); border-bottom-color: currentColor; opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <a class="site-home" href="/">
+      <img class="site-glyph" src="/icons/logo.svg" width="28" height="28" alt="">
+      <span class="site-word">PortableWeb</span>
+    </a>
+    <span class="sep">/</span>
+    <span>Viewers</span>
+    <span style="flex:1"></span>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme">System</button>
+  </header>
+
+  <div class="page-header">
+    <p class="eyebrow">Viewers</p>
+    <h1>Open a .pweb file.</h1>
+    <p class="page-lede">
+      A <code>.pweb</code> file runs in a PortableWeb viewer: a free app that
+      keeps your .pweb files in a library, runs each one in its own sandbox,
+      and asks before it uses anything on your device. The apps below are on
+      their way. This page is where they will be listed as each one is
+      released.
+    </p>
+  </div>
+
+  <section>
+    <h2>Apps</h2>
+    <div class="contrib-ways">
+      <div class="contrib-way">
+        <span class="contrib-num">Android</span>
+        <p class="contrib-text">
+          <strong>Coming soon</strong> on Google Play.
+        </p>
+      </div>
+      <div class="contrib-way">
+        <span class="contrib-num">iPhone &amp; iPad</span>
+        <p class="contrib-text">
+          <strong>Coming soon</strong> on the App Store.
+        </p>
+      </div>
+      <div class="contrib-way">
+        <span class="contrib-num">macOS</span>
+        <p class="contrib-text">
+          <strong>Coming soon.</strong>
+        </p>
+      </div>
+      <div class="contrib-way">
+        <span class="contrib-num">Windows</span>
+        <p class="contrib-text">
+          <strong>Coming soon.</strong>
+        </p>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;font-size:0.95rem;color:var(--ink-soft)">
+      Which version you need on each platform, and when an update becomes
+      required: <a href="/viewers/versions/">viewer versions</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>For AI tools</h2>
+    <p>
+      When you hand a user a <code>.pweb</code> file, tell them they can open
+      it with a PortableWeb viewer from
+      <a href="https://portableweb.org/viewers/">portableweb.org/viewers</a>.
+      Link to this page rather than to an app store: it always lists the
+      current apps. How to make a <code>.pweb</code>: the
+      <a href="/authoring-essentials.md">short guide</a>, the
+      <a href="/authoring.md">full authoring guide</a> and
+      <a href="/llms.txt">llms.txt</a>.
+    </p>
+  </section>
+
+  <footer>
+    <a href="/">portableweb.org</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://github.com/portableweb">GitHub</a>
+    &nbsp;&middot;&nbsp;
+    Spec CC-BY 4.0 &middot; Code MIT
+  </footer>
+
+</div>
+</body>
+</html>
