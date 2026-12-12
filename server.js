@@ -38,6 +38,17 @@ app.get('/app/jszip.min.js', (_req, res) => {
 // The service worker keeps its own URL so installed copies can clean themselves up.
 app.get(['/app', '/app/', '/app/index.html'], (req, res) => res.redirect(301, '/viewers/'));
 
+// Viewer versions (viewer DESIGN-NOTES "Viewer versions"): read by every
+// viewer app to learn its platform's latest version and any minimum. Public
+// data; the phone apps fetch it from their web view, so any origin may read it,
+// and it is never served stale from a cache.
+app.get('/viewers/versions.json', (_req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.type('application/json');
+  res.sendFile(path.join(PUBLIC, 'viewers', 'versions.json'));
+});
+
 // Static assets
 app.use(express.static(PUBLIC));
 
