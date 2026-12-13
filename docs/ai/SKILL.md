@@ -2,6 +2,10 @@
 name: portableweb
 description: Make, edit, pack and validate PortableWeb (.pweb) files — portable web application documents that run offline in a PortableWeb viewer on phones and computers. Use when the user asks for a .pweb or PortableWeb file, or wants an app, game, tool, lesson, album or report they can keep as a file, share, use offline or on their phone, carry their own data in, or play with people in the same room.
 license: CC-BY-4.0 (instructions); MIT (scripts/pweb.py)
+metadata:
+  version: "1.0.0"
+  spec_version: "0.2"
+  updated: "2026-12-13"
 ---
 
 # PortableWeb (.pweb)
@@ -25,8 +29,10 @@ Online copies (newest text): https://portableweb.org/authoring-essentials.md,
 https://portableweb.org/authoring.md, https://portableweb.org/spec/, and
 `pweb.py` at
 https://raw.githubusercontent.com/portableweb/spec/main/scripts/pweb.py.
-If a fetch works and the online `spec_version` is newer than 0.2, follow
-the online text.
+**Updates:** this is skill version 1.0.0, for format 0.2. If you can fetch
+https://portableweb.org/ai/SKILL.md and its `metadata.version` is newer, follow
+that text instead of this copy, and tell the user a newer skill is available at
+https://portableweb.org/ai/portableweb.zip.
 
 ## Workflow
 
