@@ -7,6 +7,7 @@
 #   docs/authoring.md, docs/authoring-essentials.md  (short, stable addresses)
 #   docs/tools/pweb.py                               (the pack/validate tool, from the spec repo)
 #   docs/flow.svg                                    (the banner the spec files show)
+#   docs/llms-full.txt, docs/ai/authoring.md, docs/ai/portableweb.zip  (scripts/build-ai.py)
 # docs/spec/*.md is the PUBLIC EDITION: file format, manifest, page APIs and
 # what authors can rely on, curated by hand from the full (private) spec in
 # the spec repo. Never copy viewer internals into it (spec/RELEASING.md).
@@ -28,3 +29,6 @@ if [ -d "$PUB/spec" ]; then
   echo "Refreshed the public spec repo at $PUB (review, commit, push main)."
 fi
 echo "Copied docs/spec/AUTHORING*.md to docs/authoring*.md; pweb.py to docs/tools/; flow.svg to docs/."
+# The AI-facing files: llms-full.txt, ai/authoring.md, ai/portableweb.zip
+# (built from the public edition, pweb.py and docs/ai/SKILL.md).
+python3 scripts/build-ai.py

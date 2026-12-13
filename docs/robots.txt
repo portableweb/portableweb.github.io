@@ -27,6 +27,6 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-# For AI tools: https://portableweb.org/llms.txt
+# For AI tools: https://portableweb.org/llms.txt (everything in one file: /llms-full.txt; Agent Skill: /ai/SKILL.md)
 
 Sitemap: https://portableweb.org/sitemap.xml
