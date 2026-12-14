@@ -1,32 +1,84 @@
 {
   "format": "portableweb-viewer-versions",
   "format_version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "about": "https://portableweb.org/viewers/versions/",
   "platforms": {
     "android": {
       "name": "Android",
-      "get": null,
-      "latest": null,
-      "minimum": []
+      "get": "https://portableweb.org/",
+      "latest": {
+        "version": "0.9.1",
+        "released": "2026-12-14",
+        "notes": "Test release - not real."
+      },
+      "minimum": [
+        {
+          "id": "test-2026-12-14-now",
+          "version": "0.9.1",
+          "announced": "2026-12-14",
+          "from": "2026-12-14",
+          "reason": "TEST: version 0.9.1 is required now.",
+          "details": null
+        }
+      ]
     },
     "ios": {
       "name": "iPhone & iPad",
-      "get": null,
-      "latest": null,
-      "minimum": []
+      "get": "https://portableweb.org/",
+      "latest": {
+        "version": "0.9.1",
+        "released": "2026-12-14",
+        "notes": "Test release - not real."
+      },
+      "minimum": [
+        {
+          "id": "test-2026-12-14-now",
+          "version": "0.9.1",
+          "announced": "2026-12-14",
+          "from": "2026-12-14",
+          "reason": "TEST: version 0.9.1 is required now.",
+          "details": null
+        }
+      ]
     },
     "macos": {
       "name": "macOS",
-      "get": null,
-      "latest": null,
-      "minimum": []
+      "get": "https://portableweb.org/",
+      "latest": {
+        "version": "0.9.1",
+        "released": "2026-12-14",
+        "notes": "Test release - not real."
+      },
+      "minimum": [
+        {
+          "id": "test-2026-12-14-now",
+          "version": "0.9.1",
+          "announced": "2026-12-14",
+          "from": "2026-12-14",
+          "reason": "TEST: version 0.9.1 is required now.",
+          "details": null
+        }
+      ]
     },
     "windows": {
       "name": "Windows",
-      "get": null,
-      "latest": null,
-      "minimum": []
+      "get": "https://portableweb.org/",
+      "latest": {
+        "version": "0.9.1",
+        "released": "2026-12-14",
+        "notes": "Test release - not real."
+      },
+      "minimum": [
+        {
+          "id": "test-2026-12-14-now",
+          "version": "0.9.1",
+          "announced": "2026-12-14",
+          "from": "2026-12-14",
+          "reason": "TEST: version 0.9.1 is required now.",
+          "details": null
+        }
+      ]
     }
   }
 }
