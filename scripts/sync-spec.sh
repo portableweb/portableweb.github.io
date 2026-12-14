@@ -8,7 +8,7 @@
 #                         the full (private) spec. Never copy viewer internals
 #                         into it (spec/RELEASING.md).
 #   docs/ai/SKILL.md      the Agent Skill instructions
-#   <spec-public>/scripts/pweb.py   the pack/validate tool (public repo, MIT)
+#   <spec>/scripts/pweb.py   the pack/validate tool (public repo, MIT)
 #
 # This script copies flow.svg into docs/, then runs scripts/build-ai.py,
 # which writes every generated copy:
@@ -20,7 +20,7 @@
 #
 # Run from the web repo root:  sh scripts/sync-spec.sh [path-to-public-spec-repo]
 set -e
-PUB="${1:-../spec-public}"
+PUB="${1:-../spec}"
 if [ ! -f "$PUB/scripts/pweb.py" ]; then
   echo "error: no public spec repo at $PUB (pass its path as the first argument)." >&2
   exit 1

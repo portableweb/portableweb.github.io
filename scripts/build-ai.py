@@ -3,26 +3,26 @@
 
 Run from the web repo root (sync-spec.sh runs the build last):
 
-    python3 scripts/build-ai.py [path-to-public-spec-worktree]           # build
-    python3 scripts/build-ai.py --check [path-to-public-spec-worktree]   # check only
+    python3 scripts/build-ai.py [path-to-public-spec-repo]           # build
+    python3 scripts/build-ai.py --check [path-to-public-spec-repo]   # check only
 
 Sources (hand-maintained, edit only these):
     docs/spec/AUTHORING.md, AUTHORING-ESSENTIALS.md, MANIFEST.md, CONTAINER.md
                                 the public edition (curated from the private spec)
     docs/ai/SKILL.md            the Agent Skill instructions
-    <spec-public>/scripts/pweb.py   the pack/validate tool (public repo, MIT;
+    <spec>/scripts/pweb.py   the pack/validate tool (public repo, MIT;
                                 its only source since 2026-12-13)
 
 Generated (never edit by hand):
-    docs/tools/pweb.py          copy of <spec-public>/scripts/pweb.py
+    docs/tools/pweb.py          copy of <spec>/scripts/pweb.py
     docs/authoring.md, docs/authoring-essentials.md   copies of the guides
     docs/llms-full.txt          the authoring guide + manifest + container, one fetch
     docs/ai/authoring.md        copy of the full authoring guide
     docs/ai/portableweb.zip     installable skill: portableweb/SKILL.md,
                                 references/*.md, scripts/pweb.py
-  and, when the public spec worktree exists (default ../spec-public):
-    <spec-public>/spec/{CONTAINER,MANIFEST,AUTHORING,AUTHORING-ESSENTIALS}.md
-    <spec-public>/skills/portableweb/   the same skill as a folder
+  and, when the public spec repo exists (default ../spec):
+    <spec>/spec/{CONTAINER,MANIFEST,AUTHORING,AUTHORING-ESSENTIALS}.md
+    <spec>/skills/portableweb/   the same skill as a folder
 
 --check builds everything in memory and compares it with what is on disk.
 It changes nothing and exits 1 if any copy differs or is missing, so it can
@@ -135,9 +135,9 @@ def main():
     args = [a for a in args if a != "--check"]
     if not os.path.exists(os.path.join(AI, "SKILL.md")):
         sys.exit("docs/ai/SKILL.md is missing (it is hand-maintained).")
-    pub = args[0] if args else os.path.join(ROOT, "..", "spec-public")
+    pub = args[0] if args else os.path.join(ROOT, "..", "spec")
     if not os.path.isdir(os.path.join(pub, "spec")):
-        print(f"note: no public spec worktree at {os.path.normpath(pub)}; checking the website only.")
+        print(f"note: no public spec repo at {os.path.normpath(pub)}; checking the website only.")
         pub = None
     global PWEB_PY
     if pub:
