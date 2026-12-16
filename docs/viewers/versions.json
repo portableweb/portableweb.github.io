@@ -22,8 +22,20 @@
       "latest": null,
       "minimum": []
     },
+    "macos-store": {
+      "name": "macOS (Mac App Store)",
+      "get": null,
+      "latest": null,
+      "minimum": []
+    },
     "windows": {
       "name": "Windows",
+      "get": null,
+      "latest": null,
+      "minimum": []
+    },
+    "windows-store": {
+      "name": "Windows (Microsoft Store)",
       "get": null,
       "latest": null,
       "minimum": []
